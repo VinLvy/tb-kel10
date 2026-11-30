@@ -17,13 +17,15 @@
   4. **Semua 5 orang** harus paham alur besar aplikasi & docs, karena pertanyaan UAS diacak lintas bagian.
 
 ### Daftar Anggota Kelompok 10 (Isi Bersama)
+**Kasus Dipilih:** Kasus 10 *(judul lengkap kasus menyusul)*
+
 | No | Nama Lengkap | NIM | Username GitHub | Fokus Utama / Catatan (Boleh Bergilir) |
 |----|--------------|-----|-----------------|----------------------------------------|
-| 1 | | | `@` | *(contoh: setup repo, fitur kasus A, Render)* |
-| 2 | | | `@` | |
-| 3 | | | `@` | |
-| 4 | | | `@` | |
-| 5 | | | `@` | |
+| 1 | Davin Putra Fibrian | 25161562074 | `@VinLvy` | *(setup repo & starter Laravel, pemilik repo)* |
+| 2 | *(menyusul)* | | `@` | |
+| 3 | *(menyusul)* | | `@` | |
+| 4 | *(menyusul)* | | `@` | |
+| 5 | *(menyusul)* | | `@` | |
 
 ---
 
