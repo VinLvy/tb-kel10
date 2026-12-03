@@ -2,38 +2,39 @@
 
 **Kelompok 10** · **Kasus:** Kasus 10 *(judul lengkap menyusul)* · **Basis Aplikasi:** Laravel 13 (PHP 8.4) + PostgreSQL 17 (`hannyprastya/tb-laravel`)
 
-> **URL Demo Live:** *(akan diisi setelah deploy ke Render di P9)*  
-> **Panduan Kerja Tim:** Lihat [ROADMAP.md](ROADMAP.md) dan panduan modul kasus di [web/KASUS.md](web/KASUS.md).
+> **URL Demo Live:** *(akan diisi setelah deploy ke Render)*  
+> **Panduan Kerja Tim:** Lihat [ROADMAP.md](ROADMAP.md), panduan modul kasus di [web/KASUS.md](web/KASUS.md), dan panduan per orang di folder [panduan/](panduan/davin.md):
+> [davin.md](panduan/davin.md) · [anggota-1.md](panduan/anggota-1.md) · [anggota-2.md](panduan/anggota-2.md) · [anggota-3.md](panduan/anggota-3.md) · [anggota-4.md](panduan/anggota-4.md)
 
 ---
 
 ## Anggota Kelompok 10
 
-| No | Nama Lengkap | NIM | Username GitHub | Fokus Utama |
-|----|--------------|-----|-----------------|-------------|
-| 1 | Davin Putra Fibrian | 25161562074 | `@VinLvy` | Setup repo & starter Laravel, pemilik repo |
-| 2 | *(menyusul)* | - | `@...` | - |
-| 3 | *(menyusul)* | - | `@...` | - |
-| 4 | *(menyusul)* | - | `@...` | - |
-| 5 | *(menyusul)* | - | `@...` | - |
+| Peran | Nama Lengkap | NIM | Username GitHub | Fokus Utama |
+|-------|--------------|-----|-----------------|-------------|
+| **Davin** | Davin Putra Fibrian | 25161562074 | `@VinLvy` | Lead Architect, Core Kasus 10, Deploy Cloud, Hardening, K8s, SQS, TF Neon |
+| **Anggota 1** | *(menyusul)* | - | `@...` | Kebutuhan, Publik/API Kasus, Uptime & Pengujian, TF `storage-file`, Postmortem |
+| **Anggota 2** | *(menyusul)* | - | `@...` | Keputusan Cloud, Menu/Dasbor & `kasus.sh`, Keamanan, LB Nginx, TF `antrean`, Jaringan |
+| **Anggota 3** | *(menyusul)* | - | `@...` | Arsitektur C4, Uji PHPUnit, Runbook, Cache & Optimasi, TF `db-dev` |
+| **Anggota 4** | *(menyusul)* | - | `@...` | 3 ADR Awal, Seeder & `README.md`, Biaya, TF `storage-backup`, Komponen, Laporan & Slide |
 
 ---
 
 ## Isi Starter & Kontrak Aplikasi
 
-Starter ini menjaga kontrak aplikasi untuk alat praktikum P8–P15: HTTP di port `$PORT` (8080), `GET /health` (cek database), `GET /healthz` (tanpa database), koneksi dari `DATABASE_URL`, log ke stderr, dan halaman ramah `503` saat database mati.
+Starter ini menjaga kontrak aplikasi untuk cloud & pengujian: HTTP di port `$PORT` (8080), `GET /health` (cek database), `GET /healthz` (tanpa database), koneksi dari `DATABASE_URL`, log ke stderr, dan halaman ramah `503` saat database mati.
 
-| Fitur | Di mana | Pertemuan |
-|-------|---------|-----------|
-| Login, daftar, lupa password, profil (Laravel Breeze, Blade) | `web/routes/auth.php`, `web/resources/views/auth/` | – |
-| Buku tamu: `/` (daftar + formulir), `POST /tamu`, `/tamu` (publik), `/api/tamu` (JSON) | `web/app/Http/Controllers/BukuTamuController.php` | P10 |
-| Identitas kelompok di halaman | env `APP_PEMILIK` (`Kelompok 10 - Kasus 10`) | – |
-| `/health` (DB, batas 3 s) dan `/healthz` | `web/app/Http/Controllers/SehatController.php` | P8, P10 |
-| Antrean: job `KirimNotifikasi` dengan kunci unik (idempotensi), service `worker` | `web/app/Jobs/` | P14 |
-| Tugas terjadwal `rekap:harian`, service `scheduler` | `web/routes/console.php` | P14 |
-| Unggah gambar/PDF ke disk `s3` (Floci di lab, Supabase Storage/S3 di produksi), tautan bertanda tangan 5 menit | `web/app/Http/Controllers/BerkasController.php` | P4, P14 |
-| Halaman ramah `503` + `Retry-After: 60` saat DB mati | `web/bootstrap/app.php` | P15 |
-| Slot modul kasus kelompok | `web/routes/kasus.php`, `web/app/*/Kasus/`, `web/resources/views/kasus/` | P9–P15 |
+| Fitur | Di mana | Fase |
+|-------|---------|------|
+| Login, daftar, lupa password, profil (Laravel Breeze, Blade) | `web/routes/auth.php`, `web/resources/views/auth/` | Fondasi |
+| Buku tamu: `/` (daftar + formulir), `POST /tamu`, `/tamu` (publik), `/api/tamu` (JSON) | `web/app/Http/Controllers/BukuTamuController.php` | Fondasi |
+| Identitas kelompok di halaman | env `APP_PEMILIK` (`Kelompok 10 - Kasus 10`) | Fase 0 |
+| `/health` (DB, batas 3 s) dan `/healthz` | `web/app/Http/Controllers/SehatController.php` | Fondasi |
+| Antrean: job `KirimNotifikasi` dengan kunci unik (idempotensi), service `worker` | `web/app/Jobs/` | Fase 6 |
+| Tugas terjadwal `rekap:harian`, service `scheduler` | `web/routes/console.php` | Fase 6 |
+| Unggah gambar/PDF ke disk `s3` (Floci di lab, Supabase Storage/S3 di produksi), tautan bertanda tangan 5 menit | `web/app/Http/Controllers/BerkasController.php` | Fase 2 & 6 |
+| Halaman ramah `503` + `Retry-After: 60` saat DB mati | `web/bootstrap/app.php` | Fase 7 |
+| Slot modul kasus kelompok | `web/routes/kasus.php`, `web/app/*/Kasus/`, `web/resources/views/kasus/` | Fase 2 |
 
 ## Peta Folder
 
@@ -42,6 +43,7 @@ tb-kel10/
 ├── README.md  ROADMAP.md  docker-compose.yml       # compose di akar
 ├── .gitignore  trivy-secret.yaml  .trivyignore.yaml
 ├── .github/        workflows/ci.yml  dependabot.yml
+├── panduan/        anggota-1.md … anggota-4.md  davin.md
 ├── web/            aplikasi Laravel (konteks build Docker)
 │   ├── Dockerfile  Dockerfile.otel  .dockerignore  docker/
 │   ├── app/  bootstrap/  config/  database/  lang/  public/  resources/  routes/  tests/
@@ -49,10 +51,10 @@ tb-kel10/
 ├── deploy/
 │   ├── compose/    otel.yml  lb.yml  nginx.conf  workers.yml  apache-proses.conf
 │   └── k8s/        00-rahasia.yaml … 50-hpa.yaml    # kind + HPA (namespace nim-25161562074)
-├── infra/          Terraform per komponen (P14): storage-file/  antrean/
-├── observability/  alert + dasbor SLO Grafana sebagai kode (P11)
+├── infra/          Terraform per komponen: storage-file/  antrean/  (ditambah per anggota)
+├── observability/  alert + dasbor SLO Grafana sebagai kode
 ├── tests/          fungsional.sh  pantau.sh  k6/
-└── docs/           dokumen kelompok (dibuat mulai P8)
+└── docs/           dokumen kelompok (disusun paralel per pemilik file)
 ```
 
 ---
@@ -91,16 +93,16 @@ docker compose run --rm uji vendor/bin/phpstan analyse --memory-limit=1G
 docker run --rm -i --network tb-kel10_default -e URL=http://app:8080 \
   grafana/k6:1.8.2 run --vus 25 --duration 1m - < tests/k6/uji.js
 
-# OpenTelemetry + Grafana (P11): Grafana di port 3000
+# OpenTelemetry + Grafana: Grafana di port 3000
 export NIM=NIM_KAMU COMPOSE_FILE=docker-compose.yml:deploy/compose/otel.yml
 docker compose up -d --build --wait
 
-# Load balancer + cache Nginx (P13), dua replika app
+# Load balancer + cache Nginx, dua replika app
 docker compose down
 COMPOSE_FILE=docker-compose.yml:deploy/compose/lb.yml \
   docker compose up -d --build --wait --scale app=2
 
-# Antrean SQS di Floci (P14)
+# Antrean SQS di Floci
 QUEUE_CONNECTION=sqs docker compose up -d --wait
 
 # Kubernetes lokal (kind)
@@ -121,5 +123,5 @@ docker compose down
 - **Keamanan:** Dilarang keras menyimpan `.env`, `APP_KEY` produksi, access key, `*.tfstate`, `terraform.tfvars`, atau `*.dump` di repositori. Password `latihan` dan kunci Floci `test` hanya untuk lab lokal & CI.
 
 ## Dokumentasi & Terraform (`docs/` & `infra/`)
-- Dokumen perancangan (`kebutuhan.md`, `keputusan.md`, `arsitektur.md`, `adr/`, `pengujian.md`, `runbook.md`, `postmortem*.md`, `keamanan.md`, `optimasi.md`, `biaya.md`, `komponen.md`, `jaringan.md`, `evaluasi.md`) akan dilengkapi mulai Pertemuan 8.
-- Contoh output `terraform plan` untuk 5 komponen di [infra/](infra/README.md) akan ditambahkan pada Pertemuan 14.
+- Dokumen perancangan (`kebutuhan.md`, `keputusan.md`, `arsitektur.md`, `adr/`, `pengujian.md`, `runbook.md`, `postmortem*.md`, `keamanan.md`, `optimasi.md`, `biaya.md`, `komponen.md`, `jaringan.md`, `evaluasi.md`) disusun bertahap mengikuti pembagian di [ROADMAP.md](ROADMAP.md).
+- Contoh output `terraform plan` untuk 5 komponen di [infra/](infra/README.md) akan ditempel setelah seluruh folder Terraform selesai diuji.
