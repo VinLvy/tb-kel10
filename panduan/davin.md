@@ -26,7 +26,7 @@
 
 1. **Invite 4 anggota** di GitHub `VinLvy/tb-kel10` → **Settings → Collaborators → Add people** (pastikan semua accept & aktifkan **2FA**).
 2. **Aktifkan Ruleset `main`:** **Settings → Rules → Rulesets → New branch ruleset** → centang **Require a pull request before merging** dan **Require status checks to pass** (`build-test-deploy`).
-3. **Lengkapi identitas tim & kasus:** setelah 4 teman memberi Nama, NIM, Username GitHub, dan judul lengkap Kasus 10, perbarui tabel di [ROADMAP.md](../ROADMAP.md) & [README.md](../README.md) lewat PR, lalu laporkan daftar nama + kasus ke PJ Matkul.
+3. **Lengkapi username GitHub & lapor PJ Matkul:** Nama dan NPM ke-4 anggota sudah tercantum (diurutkan NPM terbesar→terkecil). Setelah 4 teman mengirim Username GitHub masing-masing, perbarui tabel di [ROADMAP.md](../ROADMAP.md) & [README.md](../README.md) lewat PR, lalu laporkan nomor kelompok, NIM & nama setiap anggota, serta kasus (**Portal Berita Kampus**) ke PJ Matkul.
 
 ---
 

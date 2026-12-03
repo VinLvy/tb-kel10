@@ -14,7 +14,7 @@ x-aplikasi: &aplikasi                # bagian yang sama untuk app/worker/schedul
   build: ./web                       # konteks = web/ (Dockerfile, .dockerignore)
   image: ${IMAGE:-tb-web:dev}        # P10: di CI = image yang diuji lalu di-push
   environment: &env
-    APP_PEMILIK: ${APP_PEMILIK:-Kelompok 10 - Kasus 10}
+    APP_PEMILIK: ${APP_PEMILIK:-Kelompok 10 - Portal Berita Kampus}
     APP_URL: ${APP_URL:-http://localhost:8080}
     PAKSA_APP_URL: ${PAKSA_APP_URL:-0}   # 1 = semua URL dari APP_URL (Codespaces)
     APP_KEY: ${APP_KEY:-}            # kosong = kunci lab di volume "kunci"

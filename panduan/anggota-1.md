@@ -1,4 +1,4 @@
-# Panduan Step-by-Step — Anggota 1
+# Panduan Step-by-Step — Anggota 1 (Ahmad Elifia Ashari · `25161562070`)
 
 > **Peran:** Kebutuhan Layanan, Halaman/API Publik Kasus 10, Uptime & Pengujian, Uji Workers, Terraform `storage-file`, Postmortem Akhir.  
 > **Prinsip Anti-Bingung:** Ikuti langkah di bawah satu per satu. Semua file yang kamu edit **tidak bertabrakan** dengan anggota lain.
@@ -75,7 +75,7 @@ docker compose run --rm --build uji
   export APP_URL=https://${CODESPACE_NAME}-8080.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN} PAKSA_APP_URL=1
   docker compose up -d --wait
   ```
-- Ambil screenshot halaman utama yang tampil `Kelompok 10 - Kasus 10` sebagai arsip bukti.
+- Ambil screenshot halaman utama yang tampil `Kelompok 10 - Portal Berita Kampus` sebagai arsip bukti.
 
 ---
 
@@ -143,9 +143,9 @@ docker compose run --rm --build uji
 
 ### Tugas 4 · Lab Individu OpenTelemetry + Grafana *(Bisa Dikerjakan Kapan Saja Setelah Aplikasi Jalan)*
 > **Catatan:** Ini tugas individu wajib — pakai **NIM milikmu sendiri** dan simpan screenshot Grafana ke `Lembar Individu.docx`.
-1. Jalankan stack OTel di terminal Codespace (ganti `NIM_KAMU` dengan NIM aslimu):
+1. Jalankan stack OTel di terminal Codespace (NIM sudah diisi dengan NIM milikmu):
    ```bash
-   export NIM=NIM_KAMU COMPOSE_FILE=docker-compose.yml:deploy/compose/otel.yml
+   export NIM=25161562070 COMPOSE_FILE=docker-compose.yml:deploy/compose/otel.yml
    docker compose up -d --build --wait
    ```
 2. Buka tab **PORTS** → port **3000** (Grafana).
@@ -184,7 +184,7 @@ Folder `infra/storage-file/` sudah tersedia dari starter. Langkah menjalankannya
 2. Masuk ke folder Terraform-mu dan buat `terraform.tfvars` lokal (**jangan pernah di-commit**; sudah diabaikan oleh `infra/.gitignore`):
    ```bash
    cd infra/storage-file
-   printf 'nim = "NIM_KAMU"\n' > terraform.tfvars
+   printf 'nim = "25161562070"\n' > terraform.tfvars
    export AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
    ```
 3. Jalankan alur lengkap Terraform dan scan Trivy:

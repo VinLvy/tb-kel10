@@ -1,4 +1,4 @@
-# Panduan Step-by-Step — Anggota 2
+# Panduan Step-by-Step — Anggota 2 (Irene Patrisia Putri A.P · `25161562040`)
 
 > **Peran:** Keputusan Cloud (`docs/keputusan.md`), Navigasi Menu/Dasbor & `kasus.sh`, Uji Fungsional & k6 Ringan, Postmortem Latihan, Rangkuman Keamanan (`docs/keamanan.md`), Uji Load Balancer Nginx, Terraform `antrean`, `docs/jaringan.md`.  
 > **Prinsip Anti-Bingung:** Ikuti langkah di bawah satu per satu. Semua file yang kamu edit **tidak bertabrakan** dengan anggota lain.
@@ -135,7 +135,7 @@ docker compose up -d --wait
 ### Tugas 4 · Lab Individu OpenTelemetry + `docs/postmortem-latihan-1.md`
 1. **Lab Individu OTel (pakai NIM sendiri!):**
    ```bash
-   export NIM=NIM_KAMU COMPOSE_FILE=docker-compose.yml:deploy/compose/otel.yml
+   export NIM=25161562040 COMPOSE_FILE=docker-compose.yml:deploy/compose/otel.yml
    docker compose up -d --build --wait
    ```
    Buka port **3000** (Grafana), jalankan `tests/k6/uji-otel.js`, bandingkan `WORKERS=1` vs `4`, simpan screenshot untuk `Lembar Individu.docx`.
@@ -181,7 +181,7 @@ Folder `infra/antrean/` sudah tersedia di starter!
    ```bash
    docker compose up -d --wait
    cd infra/antrean
-   printf 'nim = "NIM_KAMU"\n' > terraform.tfvars
+   printf 'nim = "25161562040"\n' > terraform.tfvars
    export AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
    ```
 2. Jalankan alur wajib:

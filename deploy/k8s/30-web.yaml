@@ -22,7 +22,7 @@ spec:
           imagePullPolicy: IfNotPresent  # image dari kind load, bukan registry
           envFrom: [{ secretRef: { name: tb-rahasia } }, { secretRef: { name: tb-kunci } }]   # DATABASE_URL; APP_KEY
           env:
-            - { name: APP_PEMILIK, value: "Kelompok 10 - Kasus 10" }
+            - { name: APP_PEMILIK, value: "Kelompok 10 - Portal Berita Kampus" }
             - { name: MIGRASI_SAAT_START, value: "0" }      # migrasi lewat Job
             - { name: WORKERS, value: "4" }
             # Unggah berkas butuh object storage S3-compatible; isi AWS_* di

@@ -8,15 +8,15 @@
 
 ## 1. Daftar Anggota & Panduan Kerja Masing-Masing
 
-**Kasus Dipilih:** Kasus 10 *(judul lengkap kasus menyusul)*
+**Kasus Dipilih:** Kasus 10 — **Portal Berita Kampus** *(artikel dan foto; sesekali satu berita dibaca puluhan ribu orang)*
 
 | Peran | Nama Lengkap | NIM | Username GitHub | Panduan Step-by-Step | Fokus Utama |
 |-------|--------------|-----|-----------------|----------------------|-------------|
 | **Davin** | Davin Putra Fibrian | 25161562074 | `@VinLvy` | [panduan/davin.md](panduan/davin.md) | Lead Architect, DB/Core Kasus 10, S3, Deploy Cloud, Hardening, K8s, SQS, Terraform Neon, Evaluasi |
-| **Anggota 1** | *(menyusul)* | | `@` | [panduan/anggota-1.md](panduan/anggota-1.md) | Kebutuhan Layanan, Halaman/API Publik Kasus, Uptime & Pengujian, Uji Workers, TF `storage-file`, Postmortem |
-| **Anggota 2** | *(menyusul)* | | `@` | [panduan/anggota-2.md](panduan/anggota-2.md) | Keputusan Cloud, Menu/Dasbor & `kasus.sh`, Postmortem Latihan, Keamanan, Uji LB Nginx, TF `antrean`, Jaringan |
-| **Anggota 3** | *(menyusul)* | | `@` | [panduan/anggota-3.md](panduan/anggota-3.md) | Diagram Arsitektur C4, Uji PHPUnit Kasus, Runbook, Uji Cache & Rekap Optimasi, TF `db-dev` |
-| **Anggota 4** | *(menyusul)* | | `@` | [panduan/anggota-4.md](panduan/anggota-4.md) | 3 ADR Awal, Seeder & `README.md`, Rightsizing & Biaya, TF `storage-backup`, Komponen, Laporan & Slide UAS |
+| **Anggota 1** | Ahmad Elifia Ashari | 25161562070 | `@` *(menyusul)* | [panduan/anggota-1.md](panduan/anggota-1.md) | Kebutuhan Layanan, Halaman/API Publik Kasus, Uptime & Pengujian, Uji Workers, TF `storage-file`, Postmortem |
+| **Anggota 2** | Irene Patrisia Putri A.P | 25161562040 | `@` *(menyusul)* | [panduan/anggota-2.md](panduan/anggota-2.md) | Keputusan Cloud, Menu/Dasbor & `kasus.sh`, Postmortem Latihan, Keamanan, Uji LB Nginx, TF `antrean`, Jaringan |
+| **Anggota 3** | Zulfa Ulin Nuha | 25161562015 | `@` *(menyusul)* | [panduan/anggota-3.md](panduan/anggota-3.md) | Diagram Arsitektur C4, Uji PHPUnit Kasus, Runbook, Uji Cache & Rekap Optimasi, TF `db-dev` |
+| **Anggota 4** | Jessica Mutiara Indah Sari Kasea | 25161562005 | `@` *(menyusul)* | [panduan/anggota-4.md](panduan/anggota-4.md) | 3 ADR Awal, Seeder & `README.md`, Rightsizing & Biaya, TF `storage-backup`, Komponen, Laporan & Slide UAS |
 
 ### Rumus Penilaian & Syarat Kontribusi
 - **Bobot Nilai:** Tidak ada UTS. **UAS = Tugas Besar (50% nilai akhir)**.
@@ -95,7 +95,7 @@ git push -u origin nama-branch-tugasmu
 - [x] Pasang starter `tb-laravel` & merge ke `main` (**Davin**).
 - [ ] Invite 4 anggota di **Settings → Collaborators → Add people**, semua klik **Accept** & aktifkan **2FA**.
 - [ ] Aktifkan **Ruleset `main`**: centang **Require a pull request before merging** dan **Require status checks to pass** (`build-test-deploy`).
-- [ ] Lengkapi data lengkap 4 anggota + judul lengkap **Kasus 10** di `ROADMAP.md` & `README.md`, lalu laporkan ke PJ Matkul.
+- [ ] Lengkapi username GitHub 4 anggota di `ROADMAP.md` & `README.md`, lalu laporkan nomor kelompok, nama + NIM anggota, dan kasus (**Portal Berita Kampus**) ke PJ Matkul.
 - [ ] Ke-5 anggota menyalakan aplikasi di Codespace masing-masing (`docker compose up -d --build --wait` & `bash tests/fungsional.sh`).
 
 ### Fase 1 · Analisis Kebutuhan, Keputusan Cloud & Desain Arsitektur v1 *(Paralel)*
