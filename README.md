@@ -1,6 +1,6 @@
 # tb-kel10 — Tugas Besar Komputasi Awan
 
-**Kelompok 10** · **Kasus:** Kasus 10 *(judul lengkap menyusul)* · **Basis Aplikasi:** Laravel 13 (PHP 8.4) + PostgreSQL 17 (`hannyprastya/tb-laravel`)
+**Kelompok 10** · **Kasus 10:** Portal Berita Kampus *(artikel & foto; sesekali satu berita dibaca puluhan ribu orang)* · **Basis Aplikasi:** Laravel 13 (PHP 8.4) + PostgreSQL 17 (`hannyprastya/tb-laravel`)
 
 > **URL Demo Live:** *(akan diisi setelah deploy ke Render)*  
 > **Panduan Kerja Tim:** Lihat [ROADMAP.md](ROADMAP.md), panduan modul kasus di [web/KASUS.md](web/KASUS.md), dan panduan per orang di folder [panduan/](panduan/davin.md):
@@ -13,10 +13,10 @@
 | Peran | Nama Lengkap | NIM | Username GitHub | Fokus Utama |
 |-------|--------------|-----|-----------------|-------------|
 | **Davin** | Davin Putra Fibrian | 25161562074 | `@VinLvy` | Lead Architect, Core Kasus 10, Deploy Cloud, Hardening, K8s, SQS, TF Neon |
-| **Anggota 1** | *(menyusul)* | - | `@...` | Kebutuhan, Publik/API Kasus, Uptime & Pengujian, TF `storage-file`, Postmortem |
-| **Anggota 2** | *(menyusul)* | - | `@...` | Keputusan Cloud, Menu/Dasbor & `kasus.sh`, Keamanan, LB Nginx, TF `antrean`, Jaringan |
-| **Anggota 3** | *(menyusul)* | - | `@...` | Arsitektur C4, Uji PHPUnit, Runbook, Cache & Optimasi, TF `db-dev` |
-| **Anggota 4** | *(menyusul)* | - | `@...` | 3 ADR Awal, Seeder & `README.md`, Biaya, TF `storage-backup`, Komponen, Laporan & Slide |
+| **Anggota 1** | Ahmad Elifia Ashari | 25161562070 | `@...` | Kebutuhan, Publik/API Kasus, Uptime & Pengujian, TF `storage-file`, Postmortem |
+| **Anggota 2** | Irene Patrisia Putri A.P | 25161562040 | `@...` | Keputusan Cloud, Menu/Dasbor & `kasus.sh`, Keamanan, LB Nginx, TF `antrean`, Jaringan |
+| **Anggota 3** | Zulfa Ulin Nuha | 25161562015 | `@...` | Arsitektur C4, Uji PHPUnit, Runbook, Cache & Optimasi, TF `db-dev` |
+| **Anggota 4** | Jessica Mutiara Indah Sari Kasea | 25161562005 | `@...` | 3 ADR Awal, Seeder & `README.md`, Biaya, TF `storage-backup`, Komponen, Laporan & Slide |
 
 ---
 
@@ -28,7 +28,7 @@ Starter ini menjaga kontrak aplikasi untuk cloud & pengujian: HTTP di port `$POR
 |-------|---------|------|
 | Login, daftar, lupa password, profil (Laravel Breeze, Blade) | `web/routes/auth.php`, `web/resources/views/auth/` | Fondasi |
 | Buku tamu: `/` (daftar + formulir), `POST /tamu`, `/tamu` (publik), `/api/tamu` (JSON) | `web/app/Http/Controllers/BukuTamuController.php` | Fondasi |
-| Identitas kelompok di halaman | env `APP_PEMILIK` (`Kelompok 10 - Kasus 10`) | Fase 0 |
+| Identitas kelompok di halaman | env `APP_PEMILIK` (`Kelompok 10 - Portal Berita Kampus`) | Fase 0 |
 | `/health` (DB, batas 3 s) dan `/healthz` | `web/app/Http/Controllers/SehatController.php` | Fondasi |
 | Antrean: job `KirimNotifikasi` dengan kunci unik (idempotensi), service `worker` | `web/app/Jobs/` | Fase 6 |
 | Tugas terjadwal `rekap:harian`, service `scheduler` | `web/routes/console.php` | Fase 6 |

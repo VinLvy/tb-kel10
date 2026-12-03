@@ -1,4 +1,4 @@
-# Panduan Step-by-Step — Anggota 4
+# Panduan Step-by-Step — Anggota 4 (Jessica Mutiara Indah Sari Kasea · `25161562005`)
 
 > **Peran:** 3 ADR Awal (`docs/adr/`), `KasusSeeder.php` & Update `README.md`, Rightsizing & `docs/biaya.md`, Terraform `infra/storage-backup/` & `docs/komponen.md`, Kompilasi Laporan & Slide UAS.  
 > **Prinsip Anti-Bingung:** Ikuti langkah di bawah satu per satu. Semua file yang kamu edit **tidak bertabrakan** dengan anggota lain.
@@ -112,7 +112,7 @@ docker compose up -d --wait
 ### Tugas 3 · Lab Individu OpenTelemetry + Rightsizing & `docs/biaya.md`
 1. **Lab Individu OTel (pakai NIM sendiri!):**
    ```bash
-   export NIM=NIM_KAMU COMPOSE_FILE=docker-compose.yml:deploy/compose/otel.yml
+   export NIM=25161562005 COMPOSE_FILE=docker-compose.yml:deploy/compose/otel.yml
    docker compose up -d --build --wait
    ```
    Buka port **3000** (Grafana), jalankan `tests/k6/uji-otel.js`, bandingkan `WORKERS=1` vs `4`, simpan screenshot untuk `Lembar Individu.docx`.
@@ -141,7 +141,7 @@ docker compose up -d --wait
    ```bash
    docker compose up -d --wait
    cd infra/storage-backup
-   printf 'nim = "NIM_KAMU"\n' > terraform.tfvars
+   printf 'nim = "25161562005"\n' > terraform.tfvars
    export AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
    terraform init
    terraform validate

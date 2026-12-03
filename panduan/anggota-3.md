@@ -1,4 +1,4 @@
-# Panduan Step-by-Step — Anggota 3
+# Panduan Step-by-Step — Anggota 3 (Zulfa Ulin Nuha · `25161562015`)
 
 > **Peran:** Diagram Arsitektur (`docs/arsitektur.md`), Pengujian PHPUnit Kasus (`KasusTest.php`), `docs/runbook.md`, Uji Cache Nginx & Rangkuman `docs/optimasi.md`, Terraform `infra/db-dev/`.  
 > **Prinsip Anti-Bingung:** Ikuti langkah di bawah satu per satu. Semua file yang kamu edit **tidak bertabrakan** dengan anggota lain.
@@ -120,7 +120,7 @@ docker compose up -d --wait
 ### Tugas 3 · Lab Individu OpenTelemetry + Tulis `docs/runbook.md`
 1. **Lab Individu OTel (pakai NIM sendiri!):**
    ```bash
-   export NIM=NIM_KAMU COMPOSE_FILE=docker-compose.yml:deploy/compose/otel.yml
+   export NIM=25161562015 COMPOSE_FILE=docker-compose.yml:deploy/compose/otel.yml
    docker compose up -d --build --wait
    ```
    Buka port **3000** (Grafana), jalankan `tests/k6/uji-otel.js`, bandingkan `WORKERS=1` vs `4`, simpan screenshot untuk `Lembar Individu.docx`.
@@ -167,7 +167,7 @@ docker compose up -d --wait
    Di dalam `infra/db-dev/`, buat `main.tf`, `variables.tf`, `outputs.tf`, lalu jalankan:
    ```bash
    cd infra/db-dev
-   printf 'nim = "NIM_KAMU"\n' > terraform.tfvars
+   printf 'nim = "25161562015"\n' > terraform.tfvars
    terraform init
    terraform validate
    terraform plan
