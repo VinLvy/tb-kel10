@@ -1,6 +1,6 @@
 # Panduan Step-by-Step — Anggota 3 (Zulfa Ulin Nuha · `25161562015`)
 
-> **Peran:** Diagram Arsitektur (`docs/arsitektur.md`), Pengujian PHPUnit Kasus (`KasusTest.php`), `docs/runbook.md`, Uji Cache Nginx & Rangkuman `docs/optimasi.md`, Terraform `infra/db-dev/`.  
+> **Peran:** Diagram Arsitektur (`docs/arsitektur.md`), Uji Kinerja `k6` (P10 Bagian E), Pengujian PHPUnit Kasus (`KasusTest.php`), `docs/runbook.md`, Uji Cache Nginx & Rangkuman `docs/optimasi.md`, Terraform `infra/db-dev/`.  
 > **Prinsip Anti-Bingung:** Ikuti langkah di bawah satu per satu. Semua file yang kamu edit **tidak bertabrakan** dengan anggota lain.
 
 ### Ringkasan Branch & Jumlah Commit Kamu
@@ -8,14 +8,14 @@
 
 | Urutan | Nama Branch | Tugas | Minimal Commit | Kapan Bisa Mulai? |
 |---|---|---|---|---|
-| 1 | `a3/arsitektur-v1` | Tulis `docs/arsitektur.md` v1 (C4 Konteks & Container) | 1 commit (1 PR) | **Langsung sekarang (0 tunggu!)** |
+| 1 | `a3/arsitektur-v1` | Tulis `docs/arsitektur.md` v1 (C4 Konteks & Container) | 1 commit (1 PR) | Draf sekarang; merge setelah Provider·Region sama dg `keputusan.md` |
 | 2 | `a3/tf-db-dev` | Buat & uji folder `infra/db-dev/` | 1 commit (1 PR) | **Langsung sekarang (0 tunggu!)** |
 | 3 | `a3/kasus-phpunit` | Tulis `web/tests/Feature/Kasus/KasusTest.php` | 1–2 commit (1 PR) | Setelah Davin merge `davin/kasus-inti` |
 | 4 | `a3/runbook` | Tulis `docs/runbook.md` | 1 commit (1 PR) | Setelah deploy Render & alert ada |
 | 5 | `a3/optimasi` | Uji Cache Nginx & rangkum `docs/optimasi.md` | 1 commit (1 PR) | Setelah 5 eksperimen optimasi selesai |
 | 6 | `a3/arsitektur-final` | Tambah Sequence & Deployment diagram di `docs/arsitektur.md` | 1 commit (1 PR) | Setelah SQS & 5 folder `infra/` selesai |
 
-*(Ditambah Tugas 0 tes nyala dan Tugas 3 lab individu OTel — total **6 PR, minimal 6–7 commit + ikut review PR teman**).*
+*(Ditambah Tugas 0 tes nyala, Tugas P10 load test `k6`, dan Tugas 3 lab individu OTel — total **6 PR, minimal 6–7 commit + ikut review PR teman**).*
 
 ---
 
@@ -78,20 +78,48 @@ docker compose up -d --wait
 
 ---
 
-### Tugas 1 · Tulis `docs/arsitektur.md` v1 (Diagram C4) *(Bisa Langsung Sekarang, 0 Menunggu!)*
+### Tugas 1 · Tulis `docs/arsitektur.md` v1 (Diagram C4) *(P9 Bagian D — Sinkronkan Provider & Region dengan `keputusan.md`)*
 1. Buat branch:
    ```bash
    git switch main
    git pull origin main
    git switch -c a3/arsitektur-v1
    ```
-2. Buat file `docs/arsitektur.md` berisi:
-   - Konteks sistem Kasus 10 & ringkasan peran pengguna.
-   - **Diagram C4 Konteks** memakai kode Mermaid (`flowchart TD` atau `C4Context`) — menampilkan Pengguna/Admin, Aplikasi Kelompok 10, dan sistem eksternal (Database Neon, Object Storage Supabase).
-   - **Diagram C4 Container** memakai kode Mermaid — menampilkan Web App (`Apache + Laravel`), Queue Worker (`queue:work`), Scheduler (`schedule:work`), Database PostgreSQL, Object Storage S3, dan GitHub Actions CI/CD.
-   - Catatan risiko awal.
-   *(Tip: Pastikan semua komponen di diagram benar-benar ada di aplikasi kita, jangan menggambar layanan fiktif).*
-3. Commit, push, buat PR ke `main`.
+2. Buat file `docs/arsitektur.md` mengikuti aturan ketat **Modul P9 Bagian D.1–D.2**:
+   - Awali dengan konteks singkat (3–5 kalimat: organisasi, pengguna, masalah) serta tautan ke `kebutuhan.md`, `keputusan.md`, dan `adr/`.
+   - **Diagram C4 Konteks (`flowchart LR`):**
+     - Sistem kita (`Portal Berita Kampus`) berupa **satu kotak gelap tanpa teknologi** (`classDef kita fill:#0B1250,stroke:#0B1250,color:#fff`).
+     - Sistem luar pihak lain bergaris **putus-putus** (`stroke-dasharray: 5 5`); aksi tidak langsung memakai panah titik-titik (`-. "..." .->`).
+     - Semua label dalam `"tanda kutip"` dan id tanpa spasi.
+   - **Diagram C4 Container (`flowchart LR`):**
+     - Kotak besar (`subgraph`) bertuliskan **PROVIDER · REGION** yang **sama persis dengan `docs/keputusan.md`** (Anggota 2).
+     - Setiap kotak container C4 mencantumkan **nama + teknologi** (mis. Web App `Laravel + Apache container`, Queue Worker, Scheduler, Database `PostgreSQL terkelola`, Object Storage `S3-compatible`).
+     - Setiap panah wajib berlabel **protokol** (`HTTPS`, `SQL, TLS`, `API, HTTPS`), bukan kata *"terhubung"*.
+   - Cek di tab **Preview** GitHub (atau `mermaid.live`) untuk memastikan tidak ada syntax error.
+3. Commit, push, buat PR ke `main`. Setelah di-merge, buka `docs/arsitektur.md` di GitHub dan ambil **screenshot kedua diagram yang sudah tampil sebagai gambar** (untuk laporan P9!).
+
+---
+
+### Tugas P10 · Load Test `k6` & Analisis Titik Lutut *(P10 Bagian E — Setelah Tabel 1 `docs/pengujian.md` di-Merge)*
+*(Aturan wajib P10: **HANYA tembak compose di Codespaces/lokal `http://app:8080`, DILARANG keras menembak URL Render!**)*
+1. Cek `tests/k6/uji.js` — jika nilai `thresholds` (`p(95)<...`, `rate<...`) atau rute uji perlu disesuaikan dengan Tabel 1 `docs/pengujian.md`, ubah lewat branch/PR kecil terlebih dahulu.
+2. Nyalakan compose lokal dan cek nama jaringan (`docker network ls`, biasanya `tb-kel10_default`):
+   ```bash
+   docker compose up -d --build --wait
+   docker network ls
+   ```
+3. Jalankan **Smoke Test 1 VU (30 detik)** dan ambil **screenshot terminal** (P10 E.2):
+   ```bash
+   docker run --rm -i --network tb-kel10_default -e URL=http://app:8080 \
+     grafana/k6:1.8.2 run --vus 1 --duration 30s - < tests/k6/uji.js
+   ```
+4. Jalankan **Beban Bertahap `25 → 50 → 100 VU`** (masing-masing `--duration 1m`, beri jeda ±1 menit antar tingkat) dan ambil **screenshot ringkasan tiap tingkat** (3 screenshot, P10 E.3):
+   ```bash
+   docker run --rm -i --network tb-kel10_default -e URL=http://app:8080 \
+     grafana/k6:1.8.2 run --vus 25 --duration 1m - < tests/k6/uji.js
+   # tunggu ±1 menit, ulangi --vus 50, tunggu ±1 menit, ulangi --vus 100
+   ```
+5. Buat **Tabel 3** (rata-rata, `p95`, throughput req/s, error rate %, `THRESHOLDS`) dan **grafik garis `p95` vs `VU`** di Google Sheets/Excel (**screenshot grafik**, P10 E.4), cek kewajaran `req/s ≈ VU ÷ (1 + rata-rata detik)`, analisis **titik lutut**, lalu kirim semua angka & screenshot ke **Anggota 1** untuk `docs/pengujian.md` (serta bantu draf jawaban diskusi G.2 no. 4).
 
 ---
 

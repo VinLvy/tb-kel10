@@ -13,10 +13,10 @@
 | Peran | Nama Lengkap | NIM | Username GitHub | Panduan Step-by-Step | Fokus Utama |
 |-------|--------------|-----|-----------------|----------------------|-------------|
 | **Davin** | Davin Putra Fibrian | 25161562074 | `@VinLvy` | [panduan/davin.md](panduan/davin.md) | Lead Architect, DB/Core Kasus 10, S3, Deploy Cloud, Hardening, K8s, SQS, Terraform Neon, Evaluasi |
-| **Anggota 1** | Ahmad Elifia Ashari | 25161562070 | `@` *(menyusul)* | [panduan/anggota-1.md](panduan/anggota-1.md) | Kebutuhan Layanan, Halaman/API Publik Kasus, Uptime & Pengujian, Uji Workers, TF `storage-file`, Postmortem |
-| **Anggota 2** | Irene Patrisia Putri A.P | 25161562040 | `@` *(menyusul)* | [panduan/anggota-2.md](panduan/anggota-2.md) | Keputusan Cloud, Menu/Dasbor & `kasus.sh`, Postmortem Latihan, Keamanan, Uji LB Nginx, TF `antrean`, Jaringan |
-| **Anggota 3** | Zulfa Ulin Nuha | 25161562015 | `@` *(menyusul)* | [panduan/anggota-3.md](panduan/anggota-3.md) | Diagram Arsitektur C4, Uji PHPUnit Kasus, Runbook, Uji Cache & Rekap Optimasi, TF `db-dev` |
-| **Anggota 4** | Jessica Mutiara Indah Sari Kasea | 25161562005 | `@` *(menyusul)* | [panduan/anggota-4.md](panduan/anggota-4.md) | 3 ADR Awal, Seeder & `README.md`, Rightsizing & Biaya, TF `storage-backup`, Komponen, Laporan & Slide UAS |
+| **Anggota 1** | Ahmad Elifia Ashari | 25161562070 | `@ahmadelifia45-max` | [panduan/anggota-1.md](panduan/anggota-1.md) | Kebutuhan Layanan, Halaman/API Publik Kasus, Uptime & Pengujian, Uji Workers, TF `storage-file`, Postmortem |
+| **Anggota 2** | Irene Patrisia Putri A.P | 25161562040 | `@irenepatrisiastudent-web` | [panduan/anggota-2.md](panduan/anggota-2.md) | Keputusan Cloud, Menu/Dasbor & `kasus.sh`, Uji Fungsional, Postmortem Latihan, Keamanan, Uji LB Nginx, TF `antrean`, Jaringan |
+| **Anggota 3** | Zulfa Ulin Nuha | 25161562015 | `@...` *(menyusul)* | [panduan/anggota-3.md](panduan/anggota-3.md) | Diagram Arsitektur C4, Uji `k6` (P10), Uji PHPUnit Kasus, Runbook, Uji Cache & Rekap Optimasi, TF `db-dev` |
+| **Anggota 4** | Jessica Mutiara Indah Sari Kasea | 25161562005 | `@jessicamutiarakasea-ubhi` | [panduan/anggota-4.md](panduan/anggota-4.md) | 3 ADR Awal, Uji Pulih MTTR (P10), Seeder & `README.md`, Rightsizing & Biaya, TF `storage-backup`, Komponen, Laporan P9/P10/UAS & Slide |
 
 ### Rumus Penilaian & Syarat Kontribusi
 - **Bobot Nilai:** Tidak ada UTS. **UAS = Tugas Besar (50% nilai akhir)**.
@@ -48,8 +48,8 @@
 
 ### Cara Memastikan Anggota Tidak Saling Menunggu & Tidak Merge Conflict
 - **1 File = 1 Penanggung Jawab Utama:** Pembagian di Bagian 5 memastikan anggota 1–4 memegang file `docs/*.md`, `infra/*/`, dan `web/...` yang berbeda.
-- **Pekerjaan yang 100% bisa jalan paralel kapan saja:**
-  - `docs/keputusan.md` (Anggota 2), `docs/arsitektur.md` v1 (Anggota 3), `docs/adr/0001..0003` (Anggota 4).
+- **Pekerjaan yang bisa dimulai secara paralel (draf awal):**
+  - `docs/keputusan.md` (Anggota 2), draf `docs/arsitektur.md` v1 (Anggota 3 — sinkronkan Provider·Region dengan `keputusan.md` sebelum merge), draf `docs/adr/0001..0003` (Anggota 4 — sinkronkan angka `kebutuhan.md` & skor matriks `keputusan.md` sebelum merge).
   - Semua folder Terraform di `infra/` (`storage-file`, `antrean`, `db-dev`, `storage-backup`, `db-neon`).
   - Eksperimen OTel individu & uji performa lokal.
 - **Pekerjaan yang menunggu fondasi dari Davin (`main`):**
@@ -93,18 +93,18 @@ git push -u origin nama-branch-tugasmu
 ### Fase 0 · Setup Kolaborator, Starter Laravel & Proteksi `main`
 **Target:** Kelima anggota terhubung sebagai Collaborator, starter jalan di Codespaces, dan `main` terkunci ruleset.
 - [x] Pasang starter `tb-laravel` & merge ke `main` (**Davin**).
-- [ ] Invite 4 anggota di **Settings → Collaborators → Add people**, semua klik **Accept** & aktifkan **2FA**.
-- [ ] Aktifkan **Ruleset `main`**: centang **Require a pull request before merging** dan **Require status checks to pass** (`build-test-deploy`).
-- [ ] Lengkapi username GitHub 4 anggota di `ROADMAP.md` & `README.md`, lalu laporkan nomor kelompok, nama + NIM anggota, dan kasus (**Portal Berita Kampus**) ke PJ Matkul.
+- [x] Aktifkan **Ruleset `main`**: centang **Require a pull request before merging**, **Required approvals: 1**, dan **Require status checks to pass** (`build-test-deploy`).
+- [ ] Invite seluruh anggota di **Settings → Collaborators → Add people** (Anggota 1, 2, 4 sudah accept; tinggal lengkapi username **Anggota 3 — Zulfa**), semua aktifkan **2FA**, dan ambil screenshot Collaborators (P9 A.3).
+- [ ] Laporkan nomor kelompok, nama + NIM anggota, dan kasus (**Portal Berita Kampus**) ke PJ Matkul.
 - [ ] Ke-5 anggota menyalakan aplikasi di Codespace masing-masing (`docker compose up -d --build --wait` & `bash tests/fungsional.sh`).
 
-### Fase 1 · Analisis Kebutuhan, Keputusan Cloud & Desain Arsitektur v1 *(Paralel)*
-**Target:** Fondasi dokumen desain `docs/` selesai sebelum atau beriringan dengan pembangunan fitur Kasus 10.
-- **Davin:** Ukur baseline starter (`docker stats` & waktu respon) + tulis `docs/kebutuhan.md` Bag. 1–3 (kapasitas 1.000 & 10.000 user).
-- **Anggota 1:** Lengkapi `docs/kebutuhan.md` Bag. 4–5 (SLO/uptime/latency/RPO/RTO & kebutuhan fungsional).
-- **Anggota 2:** Tulis `docs/keputusan.md` (regulasi UU PDP, PP 71/2019, perbandingan 4 opsi cloud + skor berbobot).
-- **Anggota 3:** Tulis `docs/arsitektur.md` v1 (diagram Mermaid C4 Konteks & C4 Container).
-- **Anggota 4:** Tulis 3 ADR awal di `docs/adr/` (`0001` compute/starter, `0002` database terkelola, `0003` pilihan region).
+### Fase 1 · Analisis Kebutuhan, Keputusan Cloud & Desain Arsitektur v1 *(Selaras Modul P9)*
+**Target:** Fondasi dokumen desain `docs/` selesai lewat PR (masing-masing anggota minimal 1 PR ter-merge & 1 review) dan dikompilasi ke `Kelompok10_Praktikum9.pdf`.
+- **Davin:** Ukur baseline starter, selaraskan 5 pertanyaan workload + asumsi + tabel `1.000` & `10.000` pengguna sesuai rumus P9 B.1–B.3 di `docs/kebutuhan.md` Bag. 1–3 (`davin/kebutuhan-awal` ✅).
+- **Anggota 1:** Lengkapi `docs/kebutuhan.md` Bag. 4–5 (target uptime & `latency p95` berangka, RPO/RTO, kebutuhan fungsional Kasus 10) lewat `a1/kebutuhan`.
+- **Anggota 2:** Tulis `docs/keputusan.md` (cek regulasi & status `GUGUR`, 3–4 alternatif + padanan 2 provider + biaya kalkulator dari ukuran `kebutuhan.md`, matriks di **Google Sheets/Excel** dengan `SUM` & `SUMPRODUCT` + **screenshot C.4**, uji kepekaan ±10 poin, model deployment, kode region, lock-in & exit plan, jadwal tinjau ulang) lewat `a2/keputusan`.
+- **Anggota 3:** Tulis `docs/arsitektur.md` v1 (`flowchart LR` C4 Konteks kotak gelap tanpa teknologi + sistem luar putus-putus, dan C4 Container dengan `subgraph` **Provider · Region** persis seperti `keputusan.md` + panah berprotokol; cek render gambar di GitHub + **screenshot**) lewat `a3/arsitektur-v1`.
+- **Anggota 4:** Tulis 3 ADR awal di `docs/adr/` (`0001`–`0003`: turunkan angka `kebutuhan.md`, skor matriks & uji kepekaan `keputusan.md`, serta beda lingkungan latihan vs produksi di Konsekuensi ADR `0003`) lewat `a4/adr-awal`, lalu susun laporan **`Kelompok10_Praktikum9.pdf`** (+ cetak PDF halaman GitHub & screenshot daftar PR `Closed`).
 
 ### Fase 2 · Modul Kasus 10 + Deploy Live Cloud *(Davin Fondasi → Anggota 1–4 Paralel)*
 **Target:** Fitur Kasus 10 lengkap di slot `Kasus/`, lulus CI, dan live di internet (Render + Neon + Supabase).
@@ -118,11 +118,13 @@ git push -u origin nama-branch-tugasmu
    - **Anggota 3:** Pengujian otomatis PHPUnit (`web/tests/Feature/Kasus/KasusTest.php`).
    - **Anggota 4:** Data contoh & dokumentasi (`web/database/seeders/KasusSeeder.php` + catat URL live & info Kasus 10 di `README.md`).
 
-### Fase 3 · Uji Fungsional, Uji Beban (`k6`), Uptime & Uji Pemulihan (MTTR)
-**Target:** Terbukti lewat angka bahwa aplikasi tahan input salah, trafik ramai, dan pulih saat DB sempat mati.
-- **Davin:** Jalankan k6 `50` & `100` VU di Codespaces *(dilarang menembak URL Render)* + uji MTTR DB mati 3x (`bash tests/pantau.sh` + `docker compose stop/start db`).
-- **Anggota 2:** Jalankan `bash tests/fungsional.sh` & k6 `25` VU.
-- **Anggota 1:** Pasang **UptimeRobot** ke `<URL_RENDER>/health` (≥ 24 jam) + rangkum semua kriteria & angka ke `docs/pengujian.md`.
+### Fase 3 · CI/CD, Uji Fungsional, Load Test (`k6`), Uptime & Uji Pulih MTTR *(Selaras Modul P10)*
+**Target:** Terbukti lewat pipeline CI, deploy live Render+Neon, dan angka uji bahwa aplikasi tahan input salah, trafik ramai, dan pulih saat DB sempat mati; hasil dikompilasi ke `Kelompok10_Praktikum10.pdf`.
+- **Davin:** Verifikasi ruleset `main` (screenshot + bukti penolakan push langsung), set GHCR Public, deploy Neon + Render (screenshot env disamarkan + secret `RENDER_DEPLOY_HOOK` + bukti data tetap ada setelah re-deploy C.6), serta buat PR simulasi rusak `uji/health-rusak` (P10 B.6: merah di Test lalu ditutup tanpa merge).
+- **Anggota 1:** Merge PR awal `docs/pengujian.md` berisi **Tabel 1 (kriteria lulus)** **sebelum** uji dimulai (P10 D.1), pasang **UptimeRobot** ke `<URL_RENDER>/health` (interval 5 menit, biarkan **24–48 jam lalu Pause** agar kuota hemat), hitung uptime (F.2), dan lengkapi Tabel 2–6 + G.2 di `docs/pengujian.md`.
+- **Anggota 2:** Jalankan uji fungsional `curl` ke Render & lokal (D.2, termasuk `F-07` DB dimatikan di lokal) + `bash tests/fungsional.sh` + uji kasus negatif (`nama[]=x`, D.3) beserta screenshot & PR perbaikan bila ada temuan.
+- **Anggota 3:** Sesuaikan `tests/k6/uji.js` bila perlu lewat PR, jalankan smoke test `1 VU` (30s) dan beban bertahap `25 → 50 → 100 VU` **hanya ke compose lokal (`http://app:8080`, dilarang menembak URL Render)**, buat Tabel 3 + grafik garis `p95 vs VU`, dan analisis titik lutut (E.1–E.4).
+- **Anggota 4:** Jalankan uji pulih DB mati 3× (`bash tests/pantau.sh` + `docker compose stop/start db`), hitung MTTR, jalankan `pantau.sh` ke Render saat memicu *Manual Deploy* (F.3), isi Tabel L & Tabel 4, lalu kompilasi **`Kelompok10_Praktikum10.pdf`** (lengkap dengan Tabel 0 & Tabel Kontribusi 5 anggota + semua screenshot bertanda pemiliknya).
 
 ### Fase 4 · Observabilitas Individu (OTel), Alert & Runbook
 **Target:** Semua 5 anggota punya bukti lab OTel dengan NIM masing-masing; kelompok punya alert aktif & runbook.
@@ -172,16 +174,16 @@ git push -u origin nama-branch-tugasmu
 | `infra/db-neon/`, `docs/evaluasi.md`, `docs/adr/0004..0005` | **Davin** | Fase 6–7 |
 | `docs/kebutuhan.md` (Bag. 1–3 Davin → Bag. 4–5 Anggota 1) | **Davin → Anggota 1** | Anggota 1 tunggu Bag. 1–3 |
 | `PublikKasusController.php`, `views/kasus/daftar.blade.php`, rute publik/API | **Anggota 1** | Tunggu fondasi DB Davin |
-| `docs/pengujian.md`, `docs/postmortem.md`, `infra/storage-file/` | **Anggota 1** | `infra/` langsung; `docs/` setelah tes |
-| `docs/keputusan.md`, `infra/antrean/` | **Anggota 2** | Langsung |
+| `docs/pengujian.md`, `docs/postmortem.md`, `infra/storage-file/` | **Anggota 1** | `infra/` langsung; `pengujian.md` Tabel 1 sebelum tes (P10 D.1), hasil setelah tes |
+| `docs/keputusan.md`, `infra/antrean/` | **Anggota 2** | Langsung (ambil ukuran server dari `kebutuhan.md`) |
 | `views/kasus/menu.blade.php`, `dasbor.blade.php`, `web/tests/kasus.sh` | **Anggota 2** | Tunggu fondasi DB Davin |
 | `docs/postmortem-latihan-1.md`, `docs/keamanan.md`, `docs/jaringan.md` | **Anggota 2** | Setelah OTel / CI / Terraform |
-| `docs/arsitektur.md` (v1, sequence, deployment) | **Anggota 3** | v1 langsung; update setelah Fase 6–7 |
+| `docs/arsitektur.md` (v1, sequence, deployment) | **Anggota 3** | Draf v1 langsung (sinkron Provider·Region `keputusan.md`); update Fase 6–7 |
 | `web/tests/Feature/Kasus/KasusTest.php` | **Anggota 3** | Tunggu fondasi DB Davin |
 | `docs/runbook.md`, `docs/optimasi.md`, `infra/db-dev/` | **Anggota 3** | `infra/` langsung; `docs/` setelah tes |
-| `docs/adr/0001..0003`, `infra/storage-backup/` | **Anggota 4** | Langsung |
+| `docs/adr/0001..0003`, `infra/storage-backup/` | **Anggota 4** | `infra/` langsung; ADR sinkron angka `kebutuhan.md` & skor `keputusan.md` |
 | `web/database/seeders/KasusSeeder.php`, `README.md` | **Anggota 4** | Tunggu fondasi DB Davin |
-| `docs/biaya.md`, `docs/komponen.md`, PDF Laporan & Slide | **Anggota 4** | Setelah ukuran container / Terraform |
+| `docs/biaya.md`, `docs/komponen.md`, PDF Laporan P9/P10/UAS & Slide | **Anggota 4** | P9/P10 setelah bukti & docs terkumpul; biaya/komponen setelah ukur/Terraform |
 
 ---
 

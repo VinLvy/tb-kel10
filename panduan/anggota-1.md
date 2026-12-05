@@ -8,12 +8,13 @@
 
 | Urutan | Nama Branch | Tugas | Minimal Commit | Kapan Bisa Mulai? |
 |---|---|---|---|---|
-| 1 | `a1/kebutuhan` | Lengkapi `docs/kebutuhan.md` Bag. 4–5 | 1 commit (1 PR) | Setelah Davin merge `davin/kebutuhan-awal` |
-| 2 | `a1/kasus-publik` | Halaman publik & JSON API baca-saja Kasus 10 | 1–2 commit (1 PR) | Setelah Davin merge `davin/kasus-inti` |
-| 3 | `a1/pengujian` | Pasang UptimeRobot & tulis `docs/pengujian.md` | 1 commit (1 PR) | Setelah deploy Render live & tes jalan |
-| 4 | `a1/postmortem` | Tulis `docs/postmortem.md` | 1 commit (1 PR) | Setelah gladi gangguan bersama tim |
+| 1 | `a1/kebutuhan` | Lengkapi `docs/kebutuhan.md` Bag. 4–5 (P9 B.4) | 1 commit (1 PR) | **Bisa mulai setelah PR P9 Davin merge** |
+| 2 | `a1/pengujian-awal` | Buat `docs/pengujian.md` berisi **Tabel 1 (kriteria lulus)** — **wajib sebelum tes P10 D.2** | 1 commit (1 PR) | Setelah `docs/kebutuhan.md` Bag. 4–5 lengkap |
+| 3 | `a1/kasus-publik` | Halaman publik & JSON API baca-saja Kasus 10 | 1–2 commit (1 PR) | Setelah Davin merge `davin/kasus-inti` |
+| 4 | `a1/pengujian` | Pasang UptimeRobot (24–48 jam lalu Pause) & lengkapi Tabel 2–6 + G.2 di `docs/pengujian.md` | 1 commit (1 PR) | Setelah deploy Render live & seluruh tes P10 selesai |
+| 5 | `a1/postmortem` | Tulis `docs/postmortem.md` | 1 commit (1 PR) | Setelah gladi gangguan bersama tim |
 
-*(Ditambah tugas praktik tanpa branch: Tugas 0 tes nyala, Tugas 4 lab individu OTel, Tugas 5 uji `WORKERS`, Tugas 6 Terraform `infra/storage-file/` — total **4 PR, minimal 4–5 commit + ikut review PR teman**).*
+*(Ditambah tugas praktik tanpa branch: Tugas 0 tes nyala, Tugas 4 lab individu OTel, Tugas 5 uji `WORKERS`, Tugas 6 Terraform `infra/storage-file/` — total **5 PR, minimal 5–6 commit + ikut review PR teman**).*
 
 ---
 
@@ -87,8 +88,8 @@ docker compose run --rm --build uji
    git switch -c a1/kebutuhan
    ```
 2. Buka `docs/kebutuhan.md` (Bagian 1–3 sudah diisi Davin), lalu tambahkan di bagian bawah:
-   - **Bagian 4 — Target Layanan (Non-Fungsional):** target uptime (mis. 99%), target waktu respon (`p95`), RPO (seberapa lama data boleh hilang bila gangguan), dan RTO (target waktu pulih).
-   - **Bagian 5 — Daftar Kebutuhan Fungsional Kasus 10:** daftar fitur utama aplikasi dalam bentuk tabel (ID, Aktor, Fitur, Prioritas).
+   - **Bagian 4 — Target Layanan (Non-Fungsional, P9 B.4):** wajib ditulis sebagai **angka tegas** (bukan kata sifat), meliputi target `uptime` (mis. `99%` atau `99,9%`), target `latency p95` (mis. `p95 < 1 detik` pada `100 VU`, konsisten untuk `tests/k6/uji.js` dan Tabel 1 P10), RPO, dan RTO.
+   - **Bagian 5 — Daftar Kebutuhan Fungsional Kasus 10:** daftar 3–5+ fitur utama aplikasi dalam bentuk tabel (ID, Aktor, Fitur, Prioritas).
 3. Commit, push, dan buat PR:
    ```bash
    git add docs/kebutuhan.md
@@ -124,19 +125,27 @@ docker compose run --rm --build uji
 
 ---
 
-### Tugas 3 · Pasang Uptime Monitor & Susun `docs/pengujian.md` *(Setelah Deploy Render Live)*
-1. Daftar akun gratis di layanan monitor seperti **UptimeRobot** → buat monitor HTTP(S) ke `<URL_RENDER>/health` dengan interval **5 menit**. Biarkan berjalan ≥ 24 jam dan ambil screenshot-nya.
-2. Buat branch:
+### Tugas 3 · Kriteria Uji Awal, Uptime Monitor & Lengkapi `docs/pengujian.md` *(Selaras Modul P10)*
+1. **Langkah 1 — Buat & Merge Tabel 1 SEBELUM Tes Dimulai (`a1/pengujian-awal`, Wajib P10 D.1!):**
+   - Ambil update `main`, buat branch `a1/pengujian-awal`, lalu buat file `docs/pengujian.md` yang berisi **Tabel 1 (Kebutuhan P9 → Skenario Uji → Kriteria Lulus berangka)** sesuai angka di `docs/kebutuhan.md` Bag. 4 (jumlah VU puncak maks. 100 VU).
+   - Commit, push, buat PR, dan **pastikan PR ini sudah di-merge ke `main` sebelum teman-teman memulai uji D.2–F!**
+2. **Langkah 2 — Pasang Uptime Monitor (Begitu Aplikasi Render Live, P10 F.1–F.2):**
+   - Daftar akun gratis di **UptimeRobot** (tanpa kartu kredit) → *New monitor* → tipe **HTTP(s)** ke `<URL_RENDER>/health` → interval **5 menit** → centang notifikasi email anggota.
+   - Ambil **screenshot halaman pengaturan monitor** (P10 F.1).
+   - Biarkan monitor berjalan **24–48 jam**, catat jumlah cek berhasil & gagal, hitung `uptime = cek berhasil ÷ total cek` (F.2), ambil screenshot hasil/grafik, lalu **WAJIB klik Pause** setelah data terkumpul agar kuota gratis Neon (100 CU-jam/bulan) tidak habis sebelum UAS!
+3. **Langkah 3 — Lengkapi `docs/pengujian.md` (`a1/pengujian`):**
    ```bash
    git switch main
    git pull origin main
    git switch -c a1/pengujian
    ```
-3. Kumpulkan angka uji dari **Davin** (k6 50/100 VU & MTTR DB mati 3x) dan **Anggota 2** (`tests/fungsional.sh` & k6 25 VU), lalu buat file `docs/pengujian.md` berisi:
-   - Kriteria lulus uji fungsional, load test, dan pemulihan.
-   - Tabel hasil `tests/fungsional.sh`.
-   - Tabel hasil k6 (`25`, `50`, `100` VU: rata-rata, `p95`, throughput, error rate).
-   - Hasil uji pemulihan DB mati 3x (MTTR) & screenshot Uptime Monitor.
+   Kumpulkan hasil uji dari **Davin** (Tabel L prod & bukti deploy), **Anggota 2** (`curl` D.2–D.3 & `tests/fungsional.sh`), **Anggota 3** (`k6` 1/25/50/100 VU + grafik `p95 vs VU` + titik lutut), dan **Anggota 4** (MTTR 3× + kode selama deploy Render), lalu lengkapi `docs/pengujian.md` dengan:
+   - **Tabel L** (Perbandingan Dev Compose vs Production Render).
+   - **Tabel 2** (Hasil uji fungsional minimal 6 test case termasuk kasus negatif) & temuan F-04.
+   - **Tabel 3** (Hasil load test `k6` 1, 25, 50, 100 VU).
+   - **Tabel 4** (Availability uptime & Reliability MTTR 3× + deploy Render).
+   - **Tabel 5** (Target vs Hasil: Lulus/Belum secara jujur) & **Tabel 6** (Usulan SLO awal).
+   - **Jawaban diskusi G.2** (6 pertanyaan diskusi kelompok dikaitkan dengan bukti sendiri).
 4. Commit, push, buat PR ke `main`.
 
 ---
