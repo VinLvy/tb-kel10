@@ -3,7 +3,7 @@
 > **Kelompok:** 10 (`tb-kel10`)  
 > **Kasus 10:** Portal Berita Kampus *(artikel dan foto; sesekali satu berita dibaca puluhan ribu orang)*  
 > **Basis Aplikasi:** Laravel 13 (PHP 8.4) + PostgreSQL 17 (`hannyprastya/tb-laravel`)  
-> **Penyusun Bagian 1–3:** Davin Putra Fibrian (`25161562074`) · *Branch `davin/kebutuhan-awal`*  
+> **Penyusun Bagian 1–3:** Davin Putra Fibrian (`25161562074`) · *Branch `davin/kebutuhan-awal` (termasuk penyelarasan format P9 B.1–B.3)*  
 > **Penyusun Bagian 4–5:** Ahmad Elifia Ashari (`25161562070`) · *Akan dilengkapi pada branch `a1/kebutuhan`*
 
 ---
@@ -37,6 +37,13 @@ Pengukuran baseline dilakukan pada stack starter Docker Compose standar ([docker
 | `tb-kel10-floci-1` | `floci:2.4.0` (S3 & SQS lokal) | `2.29%` | `26.77 MiB / 7.612 GiB` | `0.34%` | `3.81 kB / 1.03 kB` | `0 B / 12.3 kB` | `51` |
 
 Total konsumsi RAM kelima container starter saat *idle* adalah sekitar **`201,89 MiB`** (komponen `app` sendiri hanya memakai `54,61 MiB`, jauh di bawah batas `384 MiB` pada konfigurasi awal Kubernetes).
+
+### 1.4 Lima Pertanyaan Workload (P9 B.1)
+1. **Jenis workload:** **Web** (utama: pembacaan daftar/detail berita, API JSON publik, serta panel login redaksi) dan **Batch / Asinkron** (worker antrean `php artisan queue:work` serta penjadwal `php artisan schedule:work` untuk rekap harian).
+2. **Pola beban:** **Lonjakan (*bursty* / viral spike)** — stabil rendah pada kondisi harian (~500 pembaca/hari), namun melonjak tajam dan singkat ketika satu berita penting/viral dibagikan serentak.
+3. **Waktu puncak & rasio puncak ÷ beban biasa:** Puncak reguler terjadi pada jam aktif kampus (`07.30–16.30 WIB`), sedangkan puncak ekstrem terjadi 10–60 menit setelah berita penting terbit (mis. pengumuman KRS, wisuda, atau beasiswa). Dengan rata-rata harian `~0,06–0,58 RPS` dan *burst* viral `~20–100 RPS`, rasio **puncak ÷ beban biasa ≈ 35× sampai >100×**.
+4. **Sumber daya yang paling dulu habis:** **CPU (worker PHP/Apache) dan koneksi database PostgreSQL** pada permintaan baca dinamis, disusul **bandwidth jaringan keluar (*egress*)** jika foto berita belum di-cache. Pada setelan bawaan `WORKERS=4`, lonjakan permintaan tanpa cache akan mengantrekan worker (`MaxRequestWorkers`) lebih dulu sebelum disk penuh.
+5. **Strategi kapasitas:** Kombinasi **caching reverse proxy** (`Cache-Control: public, max-age=60` pada grup rute `publik`), **auto scaling** horizontal container aplikasi (`2–6` replika pada Kubernetes HPA), dan **antrean asinkron** untuk tugas penulisan/notifikasi non-kritis.
 
 #### Waktu Respon Endpoint Starter (`curl -w "%{time_total}s"`)
 | Endpoint | Grup Rute | Status HTTP | Waktu Respon (`time_total`) | Catatan |
@@ -78,13 +85,52 @@ Estimasi per baris berikut sudah memperhitungkan *tuple header* PostgreSQL (~24 
 | `berkas` *(metadata lampiran)* | `~0,5 KB` | Metadata file (`user_id`, `nama_tampil`, `path`, `mime`, `ukuran`) |
 | `jobs` & `notifikasi` | `~0,75 KB` | Antrean job asinkron & log notifikasi idempoten |
 
+### 2.4 Parameter Asumsi Kapasitas (Rumus P9 B.2)
+Untuk menghitung kebutuhan server secara standar (`1.000` dan `10.000` pengguna) sesuai rumus P9 B.2–B.3, berikut asumsi baseline yang dipakai:
+
+| Asumsi | Nilai | Sumber / Alasan |
+|---|---|---|
+| Pengguna bersamaan saat puncak | `10%` | Asumsi standar beban jam sibuk kampus; skenario lonjakan viral ekstrem (`40%` dalam 10 menit) dianalisis terpisah di Subbagian 3.3 |
+| Jeda antar request | `5 detik` | Rata-rata pembaca membuka daftar lalu mengeklik detail artikel/foto setiap ~5 detik |
+| Waktu CPU per request | `50 ms` (`0,05 dtk`) | **Asumsi** (P9 B.2) — pengukuran pada Subbagian 1.3 masih kondisi *idle* dan `curl` tunggal (`16,4 ms` pada `/tamu`), belum memakai beban `ab`/k6 penuh |
+| RAM aplikasi saat dibebani | `350 MB` | **Asumsi** berdasar baseline *idle* `app` (`54,61 MiB`) ditambah 4 worker Apache + PHP aktif (`WORKERS=4`) dan `opcache.memory_consumption=128 MB` ([php.ini](../web/docker/php.ini)) |
+| RAM OS per mesin | `500 MB` | Nilai standar overhead sistem operasi container/host (P9 B.3) |
+| Ukuran satu halaman | `25 KB` (HTML) / `325 KB` (+1 foto) | Rata-rata payload HTML/API dari Tabel 2.2 (`~25 KB`), atau `~325 KB` bila 1 foto sampul (`300 KB`) ikut dimuat tanpa cache |
+| Data per pengguna per bulan | `0,5 MB` | Akumulasi proporsional artikel, foto liputan, metadata DB, dan log notifikasi/audit per pengguna aktif; data awal diasumsikan `100 MB` (`0,1 GB`) |
+| Headroom | `30%` | Cadangan menghadapi *micro-burst* agar utilisasi puncak tetap di kisaran ~70–77% (P9 B.3) |
+
 ---
 
 ## 3. Estimasi Kapasitas (1.000 vs 10.000 Pengguna)
 
-Perhitungan di bawah memakai asumsi konsisten per pengunjung aktif harian: setiap pengguna membaca rata-rata **5 halaman/API berita** (`~25 KB/response` rata-rata HTML/JSON) dan memuat **5 foto berita** (`~300 KB/foto`) per hari.
+### 3.1 Tabel Kebutuhan Baku (Rumus P9 B.3)
+| Kebutuhan | 1.000 Pengguna | 10.000 Pengguna | Catatan Arsitektur Kasus 10 |
+|---|---|---|---|
+| **Bersamaan saat puncak** | `100` pengguna | `1.000` pengguna | `10%` dari total pengguna |
+| **Request per detik (RPS)** | `20 RPS` | `200 RPS` | `Bersamaan ÷ 5 detik` |
+| **vCPU (+ headroom 30%)** | `2 vCPU` (1 mesin) | `4 × 4 vCPU` (`16 vCPU` total) | Dapat ditekan drastis jika rute `publik` di-cache Nginx |
+| **RAM (+ OS + headroom 30%)** | `2 GB` (1 mesin) | `4 × 2 GB` (`8 GB` total) | Dibulatkan ke ukuran standar `1, 2, 4, 8 GB` per mesin |
+| **Disk 1 tahun (+ backup 2×)** | `~12,2 GB` (`~13 GB`) | `~120,2 GB` (`~121 GB`) | Mayoritas pertumbuhan berada di object storage foto (S3) |
+| **Bandwidth puncak (HTML app)** | `4 Mbps` | `40 Mbps` | Bila foto `300 KB` belum ter-cache CDN/browser: `52 Mbps` / `520 Mbps` |
 
-### 3.1 Dasar Perhitungan
+**Langkah hitungan runtut (P9 B.3):**
+- **Skenario 1.000 pengguna:**
+  1. `Bersamaan` = `1.000 × 10%` = **`100` pengguna**
+  2. `RPS` = `100 ÷ 5 detik` = **`20 RPS`**
+  3. `vCPU kerja` = `20 × 0,05 detik` = `1,0 vCPU` → `+ headroom 30%` = `1,0 × 1,3` = `1,3` → dibulatkan ke **`2 vCPU`**
+  4. `RAM` = `(350 MB + 500 MB) × 1,3` = `850 × 1,3` = `1.105 MB` (`~1,11 GB`) → dibulatkan ke **`2 GB`** (1 mesin)
+  5. `Disk 1 tahun` = `0,1 GB + (1.000 × 0,5 MB × 12)` = `6,1 GB` → `+ backup (×2)` = **`12,2 GB`**
+  6. `Bandwidth puncak` = `20 × 25 KB × 8` = `4.000 Kbps` = **`4 Mbps`** (atau `20 × 325 KB × 8 = 52 Mbps` jika foto tanpa cache)
+- **Skenario 10.000 pengguna:**
+  1. `Bersamaan` = `10.000 × 10%` = **`1.000` pengguna**
+  2. `RPS` = `1.000 ÷ 5 detik` = **`200 RPS`**
+  3. `vCPU kerja` = `200 × 0,05 detik` = `10,0 vCPU` → `+ headroom 30%` = `10,0 × 1,3` = `13,0` → dibagi ke **`4 × 4 vCPU`**
+  4. `RAM` = `(350 MB + 500 MB) × 1,3` per mesin = `1.105 MB` → dibulatkan ke **`2 GB` per mesin** (`4 × 2 GB`)
+  5. `Disk 1 tahun` = `0,1 GB + (10.000 × 0,5 MB × 12)` = `60,1 GB` → `+ backup (×2)` = **`120,2 GB`**
+  6. `Bandwidth puncak` = `200 × 25 KB × 8` = `40.000 Kbps` = **`40 Mbps`** (atau `200 × 325 KB × 8 = 520 Mbps` jika foto tanpa cache)
+
+### 3.2 Estimasi Operasional Spesifik Portal Berita Kampus
+Perhitungan di bawah memakai pola akses harian Portal Berita Kampus: setiap pengunjung aktif harian membaca rata-rata **5 halaman/API berita** (`~25 KB/response` HTML/JSON) dan memuat **5 foto berita** (`~300 KB/foto`) per hari, dengan skenario viral ekstrem (40% pembaca masuk dalam 10 menit ke 1–2 URL berita yang sama).
 - **Skenario 1.000 pengguna/hari (operasional normal):**
   - Total permintaan aplikasi (HTML/API): `1.000 × 5 = 5.000 req/hari` (rata-rata 24 jam ≈ `0,06 RPS`).
   - Beban puncak jam sibuk (asumsi 30% trafik masuk dalam 15 menit = `1.500 req / 900 s`): **`~1,7 RPS`** (dengan *micro-burst* saat rilis berita **`~3–5 RPS`**).
@@ -101,7 +147,7 @@ Perhitungan di bawah memakai asumsi konsisten per pengunjung aktif harian: setia
   - Produksi berita baru: `~30 artikel/hari` = `10.950 artikel/tahun` → data artikel `10.950 × 5 KB ≈ 54,75 MB/tahun`; termasuk indeks & overhead (`~2,5×`) ≈ **`~140–180 MB/tahun`**.
   - Penyimpanan foto S3 (1 tahun, 1 foto/artikel): `10.950 × 300 KB ≈ 3,13 GB/tahun`.
 
-### 3.2 Tabel Ringkasan Kapasitas
+### 3.3 Tabel Ringkasan Operasional & Implikasi Arsitektur
 | Parameter Kapasitas | 1.000 Pengguna / Hari (Normal) | 10.000 Pengguna / Hari (Viral Burst) | Implikasi Arsitektur |
 |---|---|---|---|
 | Permintaan aplikasi (HTML & API) | `5.000 req/hari` | `50.000 req/hari` | Rute baca dipisah ke grup `publik` (`Cache-Control public, max-age=60`) |

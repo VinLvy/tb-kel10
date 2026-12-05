@@ -2,7 +2,10 @@
 
 **Kelompok 10** · **Kasus 10:** Portal Berita Kampus *(artikel & foto; sesekali satu berita dibaca puluhan ribu orang)* · **Basis Aplikasi:** Laravel 13 (PHP 8.4) + PostgreSQL 17 (`hannyprastya/tb-laravel`)
 
+Starter `tb-laravel` dipilih karena sudah memenuhi kontrak aplikasi cloud dasar (`/health`, `/healthz`, `DATABASE_URL`, port `$PORT`), dilengkapi mekanisme antrean dan object storage S3 yang sesuai untuk beban baca tinggi serta penyimpanan foto berita, dan menyediakan slot modul terisolasi di `Kasus/` agar pengembangan fitur tidak merusak inti framework.
+
 > **URL Demo Live:** *(akan diisi setelah deploy ke Render)*  
+> **Dokumen Desain (P9):** [Kebutuhan](docs/kebutuhan.md) · [Keputusan](docs/keputusan.md) · [Arsitektur](docs/arsitektur.md) · [ADR](docs/adr/)  
 > **Panduan Kerja Tim:** Lihat [ROADMAP.md](ROADMAP.md), panduan modul kasus di [web/KASUS.md](web/KASUS.md), dan panduan per orang di folder [panduan/](panduan/davin.md):
 > [davin.md](panduan/davin.md) · [anggota-1.md](panduan/anggota-1.md) · [anggota-2.md](panduan/anggota-2.md) · [anggota-3.md](panduan/anggota-3.md) · [anggota-4.md](panduan/anggota-4.md)
 
@@ -123,5 +126,6 @@ docker compose down
 - **Keamanan:** Dilarang keras menyimpan `.env`, `APP_KEY` produksi, access key, `*.tfstate`, `terraform.tfvars`, atau `*.dump` di repositori. Password `latihan` dan kunci Floci `test` hanya untuk lab lokal & CI.
 
 ## Dokumentasi & Terraform (`docs/` & `infra/`)
-- Dokumen perancangan (`kebutuhan.md`, `keputusan.md`, `arsitektur.md`, `adr/`, `pengujian.md`, `runbook.md`, `postmortem*.md`, `keamanan.md`, `optimasi.md`, `biaya.md`, `komponen.md`, `jaringan.md`, `evaluasi.md`) disusun bertahap mengikuti pembagian di [ROADMAP.md](ROADMAP.md).
+- Dokumen desain awal P9: [docs/kebutuhan.md](docs/kebutuhan.md) · [docs/keputusan.md](docs/keputusan.md) · [docs/arsitektur.md](docs/arsitektur.md) · `docs/adr/` (`0001`–`0003`+)
+- Dokumen lanjutan (`pengujian.md`, `runbook.md`, `postmortem*.md`, `keamanan.md`, `optimasi.md`, `biaya.md`, `komponen.md`, `jaringan.md`, `evaluasi.md`) disusun bertahap mengikuti pembagian di [ROADMAP.md](ROADMAP.md).
 - Contoh output `terraform plan` untuk 5 komponen di [infra/](infra/README.md) akan ditempel setelah seluruh folder Terraform selesai diuji.
