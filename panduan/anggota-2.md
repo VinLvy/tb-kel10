@@ -1,6 +1,6 @@
 # Panduan Step-by-Step — Anggota 2 (Irene Patrisia Putri A.P · `25161562040`)
 
-> **Peran:** Keputusan Cloud (`docs/keputusan.md`), Navigasi Menu/Dasbor & `kasus.sh`, Uji Fungsional & k6 Ringan, Postmortem Latihan, Rangkuman Keamanan (`docs/keamanan.md`), Uji Load Balancer Nginx, Terraform `antrean`, `docs/jaringan.md`.  
+> **Peran:** Keputusan Cloud (`docs/keputusan.md`), Navigasi Menu/Dasbor & `kasus.sh`, Uji Fungsional `curl` & Kasus Negatif (P10 D.2–D.3), Postmortem Latihan, Rangkuman Keamanan (`docs/keamanan.md`), Uji Load Balancer Nginx, Terraform `antrean`, `docs/jaringan.md`.  
 > **Prinsip Anti-Bingung:** Ikuti langkah di bawah satu per satu. Semua file yang kamu edit **tidak bertabrakan** dengan anggota lain.
 
 ### Ringkasan Branch & Jumlah Commit Kamu
@@ -14,7 +14,7 @@
 | 4 | `a2/keamanan` | Rangkum `docs/keamanan.md` | 1 commit (1 PR) | Setelah Kasus 10 & log scan CI tersedia |
 | 5 | `a2/jaringan` | Tulis `docs/jaringan.md` | 1 commit (1 PR) | Setelah praktik Terraform `infra/antrean/` |
 
-*(Ditambah tugas praktik tanpa branch: Tugas 0 tes nyala, Tugas 3 uji k6 25 VU, Tugas 4 lab individu OTel, Tugas 6 uji LB Nginx, Tugas 7 Terraform `infra/antrean/` — total **5 PR, minimal 5–6 commit + ikut review PR teman**).*
+*(Ditambah tugas praktik tanpa branch: Tugas 0 tes nyala, Tugas 3 uji fungsional P10 D.2–D.3, Tugas 4 lab individu OTel, Tugas 6 uji LB Nginx, Tugas 7 Terraform `infra/antrean/` — total **5 PR, minimal 5–6 commit + ikut review PR teman**).*
 
 ---
 
@@ -77,19 +77,26 @@ docker compose up -d --wait
 
 ---
 
-### Tugas 1 · Tulis `docs/keputusan.md` *(Bisa Langsung Sekarang, 0 Menunggu!)*
+### Tugas 1 · Tulis `docs/keputusan.md` + Spreadsheet Matriks *(P9 Bagian C — Ambil Ukuran Server dari `docs/kebutuhan.md`)*
 1. Buat branch:
    ```bash
    git switch main
    git pull origin main
    git switch -c a2/keputusan
    ```
-2. Buat file `docs/keputusan.md` yang berisi:
-   - **Cek Regulasi:** ringkasan aturan yang relevan untuk Kasus 10 (UU No. 27 Tahun 2022 tentang Perlindungan Data Pribadi / UU PDP, PP 71/2019 tentang Penyelenggaraan Sistem dan Transaksi Elektronik, dan aturan sektor kasus).
-   - **Perbandingan 4 Pilihan Cloud:** VM (IaaS), Container PaaS (seperti Render), Kubernetes (Managed K8s), dan Serverless — bandingkan kelebihan, kekurangan, dan kecocokannya.
-   - **Tabel Skor Berbobot & Uji Kepekaan:** beri bobot kriteria (mis. biaya, kemudahan operasional, skalabilitas, keamanan, kepatuhan), hitung skor akhir, dan cek apakah pilihan terbaik berubah jika bobot biaya atau skalabilitas digeser.
-   - **Keputusan Akhir:** memilih container PaaS (Render + Neon + Supabase Storage) untuk deployment kelompok saat ini.
-3. Commit, push, buat PR ke `main`:
+2. **Kerjakan matriks di Google Sheets / Excel Online lebih dulu (Wajib P9 C.4):**
+   - Susun kolom: `A` Kriteria, `B` Bobot (total `=SUM(B2:B7)` harus `100`), `C–F` Skor `1–5` untuk 4 alternatif, dan baris total memakai `=SUMPRODUCT($B$2:$B$7;C2:C7)/100` (lokal Indonesia pakai `;`, lokal Inggris pakai `,`).
+   - Uji rumus memakai angka contoh slide 17 modul dulu untuk memastikan tidak salah pembagi 100.
+   - Ambil **screenshot spreadsheet matriks** (wajib masuk laporan P9).
+3. Buat file `docs/keputusan.md` yang berisi seluruh komponen P9 C.1–C.6:
+   - **C.1 Cek Regulasi (syarat wajib dulu):** UU PDP 27/2022 + PP 33/2026, PP 71/2019 (lingkup privat vs publik untuk Portal Berita Kampus), dan pendaftaran PSE. Alternatif yang melanggar aturan mutlak ditandai **`GUGUR`** dan tidak dihitung.
+   - **C.2 3–4 Alternatif Realistis:** Tulis jenis layanan + **padanan di 2 provider** + **perkiraan biaya total/bulan** dari kalkulator harga resmi provider (tanpa login) memakai ukuran server (`vCPU`, `RAM`, `Disk`) dari [docs/kebutuhan.md](../docs/kebutuhan.md) Bag. 3.
+   - **C.3 Kriteria & Bobot (5–7 kriteria, total 100):** Jelaskan dalam 1 kalimat mengapa kriteria berbobot tertinggi paling menentukan.
+   - **C.4 Matriks Keputusan:** Salin tabel dari spreadsheet beserta alasan skor 1 kalimat per sel.
+   - **C.5 Uji Kepekaan:** Geser bobot kriteria tertinggi `±10 poin` (sesuaikan kriteria lain agar tetap 100) dan catat apakah pemenang berubah (hasilnya dipakai Anggota 4 untuk risiko ADR `0001`).
+   - **C.6 Keputusan Akhir:** Tulis alternatif terpilih + 3 alasan utama, **model deployment** (`public`/`private`/`hybrid`/`community`/`sovereign`), **provider & kode region** (mis. Render & Neon Singapore), **1 risiko vendor lock-in + exit plan**, dan **kapan keputusan ditinjau ulang**.
+   - *(Segera kabari Anggota 3 & Anggota 4 angka skor matriks, pemenang, uji kepekaan, serta Provider + Region yang kamu pilih agar diagram C4 & ADR 0001–0003 sinkron).*
+4. Commit, push, buat PR ke `main`:
    ```bash
    git add docs/keputusan.md
    git commit -m "Tambah analisis regulasi dan matriks keputusan cloud"
@@ -119,16 +126,21 @@ docker compose up -d --wait
 
 ---
 
-### Tugas 3 · Uji Fungsional & Load Test k6 Ringan (25 VU) *(Setelah Kasus 10 Jalan)*
-1. Jalankan di Codespace (hanya tembak container lokal, **dilarang** menembak URL Render):
+### Tugas 3 · Uji Fungsional `curl` & Kasus Negatif P10 *(Setelah Render Live & Tabel 1 `docs/pengujian.md` di-Merge)*
+*(Pastikan PR `a1/pengujian-awal` milik Anggota 1 sudah di-merge ke `main` sebelum memulai pengujian ini).*
+1. **Uji Fungsional ke URL Render (`P10 D.2`):**
    ```bash
-   docker compose up -d --build --wait
-   bash tests/fungsional.sh
-   docker run --rm -i --network tb-kel10_default -e URL=http://app:8080 -e RUTE=/tamu \
-     grafana/k6:1.8.2 run --vus 25 --duration 1m - < tests/k6/uji.js
+   URL=https://<ALAMAT-RENDER-KELOMPOK>
+   curl -i $URL/health
+   curl -s -o /dev/null -w "%{http_code}\n" $URL/
+   curl -s -o /dev/null -w "%{http_code}\n" $URL/tamu
+   curl -s -o /dev/null -w "%{http_code}\n" $URL/tidak-ada
    ```
-   *(Ganti `-e RUTE=...` dengan rute publik Kasus 10 jika sudah tersedia).*
-2. Kirim output teks `tests/fungsional.sh` dan angka `k6` 25 VU (rata-rata, `p95`, req/s, error rate) ke **Anggota 1** untuk dimasukkan ke `docs/pengujian.md`.
+   Jalankan juga `bash tests/fungsional.sh` di Codespace (termasuk `F-07` / skenario DB dimatikan sementara di compose lokal: `docker compose stop db`, cek `curl -i localhost:8080/health` → `503`, lalu `docker compose start db`). Ambil **screenshot terminal** (P10 D.2).
+2. **Uji Kasus Negatif & F-04 (`P10 D.3`):**
+   - Uji kirim input invalid / array (`nama[]=x`) ke endpoint `/api/tamu` dan `/tamu` (di starter Laravel sudah ditangani validasi `'string'` sehingga mengembalikan `422` / CSRF `419`, bukan error 500 `TypeError` seperti `index.php` polos).
+   - Ambil **screenshot terminal** & catat hasilnya secara jujur untuk Tabel 2 (jika menemukan celah validasi baru atau ingin menambah test case khusus Kasus 10, perbaiki lewat branch `fix/...` + PR!).
+   - Kirim seluruh output teks, status per test case (Tabel 2), dan screenshot ke **Anggota 1** untuk `docs/pengujian.md` (serta bantu draf jawaban diskusi G.2 no. 1 & 5).
 
 ---
 

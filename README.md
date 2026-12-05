@@ -2,12 +2,16 @@
 
 **Kelompok 10** · **Kasus 10:** Portal Berita Kampus *(artikel & foto; sesekali satu berita dibaca puluhan ribu orang)* · **Basis Aplikasi:** Laravel 13 (PHP 8.4) + PostgreSQL 17 (`hannyprastya/tb-laravel`)
 
-Starter `tb-laravel` dipilih karena sudah memenuhi kontrak aplikasi cloud dasar (`/health`, `/healthz`, `DATABASE_URL`, port `$PORT`), dilengkapi mekanisme antrean dan object storage S3 yang sesuai untuk beban baca tinggi serta penyimpanan foto berita, dan menyediakan slot modul terisolasi di `Kasus/` agar pengembangan fitur tidak merusak inti framework.
-
 > **URL Demo Live:** *(akan diisi setelah deploy ke Render)*  
 > **Dokumen Desain (P9):** [Kebutuhan](docs/kebutuhan.md) · [Keputusan](docs/keputusan.md) · [Arsitektur](docs/arsitektur.md) · [ADR](docs/adr/)  
 > **Panduan Kerja Tim:** Lihat [ROADMAP.md](ROADMAP.md), panduan modul kasus di [web/KASUS.md](web/KASUS.md), dan panduan per orang di folder [panduan/](panduan/davin.md):
 > [davin.md](panduan/davin.md) · [anggota-1.md](panduan/anggota-1.md) · [anggota-2.md](panduan/anggota-2.md) · [anggota-3.md](panduan/anggota-3.md) · [anggota-4.md](panduan/anggota-4.md)
+
+---
+
+## Aplikasi Dasar
+
+Buku tamu dasar mengacu pada repo [cc-25161562074-app](https://github.com/VinLvy/cc-25161562074-app) milik Davin Putra Fibrian (`25161562074`) yang sudah lengkap dengan `Dockerfile` multi-stage, `docker-compose.yml` (P7), serta manifest Kubernetes di `k8s/` yang berjalan di `kind` (P8), lalu diselaraskan ke starter resmi Tugas Besar `hannyprastya/tb-laravel` (dengan manifest Kubernetes terstruktur di `deploy/k8s/`). Aplikasi ini dipilih karena struktur container dan konfigurasinya paling rapi, sudah memenuhi kontrak cloud dasar (`/health`, `/healthz`, `DATABASE_URL`, port `$PORT`), serta menyediakan antrean, object storage S3, dan slot modul `Kasus/` yang sesuai untuk pengembangan Portal Berita Kampus.
 
 ---
 
@@ -16,10 +20,10 @@ Starter `tb-laravel` dipilih karena sudah memenuhi kontrak aplikasi cloud dasar 
 | Peran | Nama Lengkap | NIM | Username GitHub | Fokus Utama |
 |-------|--------------|-----|-----------------|-------------|
 | **Davin** | Davin Putra Fibrian | 25161562074 | `@VinLvy` | Lead Architect, Core Kasus 10, Deploy Cloud, Hardening, K8s, SQS, TF Neon |
-| **Anggota 1** | Ahmad Elifia Ashari | 25161562070 | `@...` | Kebutuhan, Publik/API Kasus, Uptime & Pengujian, TF `storage-file`, Postmortem |
-| **Anggota 2** | Irene Patrisia Putri A.P | 25161562040 | `@...` | Keputusan Cloud, Menu/Dasbor & `kasus.sh`, Keamanan, LB Nginx, TF `antrean`, Jaringan |
-| **Anggota 3** | Zulfa Ulin Nuha | 25161562015 | `@...` | Arsitektur C4, Uji PHPUnit, Runbook, Cache & Optimasi, TF `db-dev` |
-| **Anggota 4** | Jessica Mutiara Indah Sari Kasea | 25161562005 | `@...` | 3 ADR Awal, Seeder & `README.md`, Biaya, TF `storage-backup`, Komponen, Laporan & Slide |
+| **Anggota 1** | Ahmad Elifia Ashari | 25161562070 | `@ahmadelifia45-max` | Kebutuhan, Publik/API Kasus, Uptime & Pengujian, TF `storage-file`, Postmortem |
+| **Anggota 2** | Irene Patrisia Putri A.P | 25161562040 | `@irenepatrisiastudent-web` | Keputusan Cloud, Menu/Dasbor & `kasus.sh`, Keamanan, LB Nginx, TF `antrean`, Jaringan |
+| **Anggota 3** | Zulfa Ulin Nuha | 25161562015 | `@...` *(menyusul)* | Arsitektur C4, Uji PHPUnit, Runbook, Cache & Optimasi, TF `db-dev` |
+| **Anggota 4** | Jessica Mutiara Indah Sari Kasea | 25161562005 | `@jessicamutiarakasea-ubhi` | 3 ADR Awal, Seeder & `README.md`, Biaya, TF `storage-backup`, Komponen, Laporan & Slide |
 
 ---
 

@@ -1,6 +1,6 @@
 # Panduan Step-by-Step — Anggota 4 (Jessica Mutiara Indah Sari Kasea · `25161562005`)
 
-> **Peran:** 3 ADR Awal (`docs/adr/`), `KasusSeeder.php` & Update `README.md`, Rightsizing & `docs/biaya.md`, Terraform `infra/storage-backup/` & `docs/komponen.md`, Kompilasi Laporan & Slide UAS.  
+> **Peran:** 3 ADR Awal (`docs/adr/`), Uji Pulih MTTR (P10 Bagian F.3), Kompilasi Laporan P9 & P10, `KasusSeeder.php` & Update `README.md`, Rightsizing & `docs/biaya.md`, Terraform `infra/storage-backup/` & `docs/komponen.md`, Kompilasi Laporan & Slide UAS.  
 > **Prinsip Anti-Bingung:** Ikuti langkah di bawah satu per satu. Semua file yang kamu edit **tidak bertabrakan** dengan anggota lain.
 
 ### Ringkasan Branch & Jumlah Commit Kamu
@@ -8,12 +8,12 @@
 
 | Urutan | Nama Branch | Tugas | Minimal Commit | Kapan Bisa Mulai? |
 |---|---|---|---|---|
-| 1 | `a4/adr-awal` | Tulis 3 ADR awal di `docs/adr/0001..0003.md` | 1 commit (1 PR) | **Langsung sekarang (0 tunggu!)** |
+| 1 | `a4/adr-awal` | Tulis 3 ADR awal di `docs/adr/0001..0003.md` | 1 commit (1 PR) | Draf sekarang; merge setelah sinkron angka `kebutuhan.md` & skor `keputusan.md` |
 | 2 | `a4/seeder-readme` | Buat `KasusSeeder.php` & update `README.md` | 1–2 commit (1 PR) | Setelah Davin merge `davin/kasus-inti` & deploy Render |
 | 3 | `a4/biaya` | Cek `docker stats` (rightsizing) & tulis `docs/biaya.md` | 1 commit (1 PR) | Setelah Kasus 10 jalan |
 | 4 | `a4/tf-backup-komponen` | Buat `infra/storage-backup/`, `docs/komponen.md`, tempel `terraform plan` ke `README.md` | 1–2 commit (1 PR) | Setelah 5 hasil `terraform plan` terkumpul |
 
-*(Ditambah Tugas 0 tes nyala, Tugas 3 lab individu OTel, dan Tugas 5 susun `Kelompok10_UAS.pdf` & `Kelompok10_UAS_Slide.pdf` — total **4 PR, minimal 4–6 commit + ikut review PR teman**).*
+*(Ditambah Tugas 0 tes nyala, Tugas P10 uji pulih MTTR 3× + kompilasi `Kelompok10_Praktikum9.pdf` & `Kelompok10_Praktikum10.pdf`, Tugas 3 lab individu OTel, dan Tugas 5 susun berkas UAS — total **4 PR, minimal 4–6 commit + ikut review PR teman**).*
 
 ---
 
@@ -76,18 +76,42 @@ docker compose up -d --wait
 
 ---
 
-### Tugas 1 · Tulis 3 ADR Awal (`docs/adr/`) *(Bisa Langsung Sekarang, 0 Menunggu!)*
+### Tugas 1 · Tulis 3 ADR Awal (`docs/adr/`) & Laporan P9 *(Sinkronkan dengan `kebutuhan.md` & `keputusan.md`)*
 1. Buat branch:
    ```bash
    git switch main
    git pull origin main
    git switch -c a4/adr-awal
    ```
-2. Buat 3 file di folder `docs/adr/` (masing-masing berisi **Konteks, Keputusan, Alternatif yang Ditolak, dan Konsekuensi**):
-   - `docs/adr/0001-pilihan-compute.md`: alasan memakai container Docker + Laravel starter di Render Web Service (`JALANKAN_WORKER=1`).
-   - `docs/adr/0002-database-terkelola.md`: alasan memakai PostgreSQL 17 terkelola (Neon) dibanding mengelola database manual di VM.
-   - `docs/adr/0003-pilihan-region.md`: alasan pemilihan region layanan cloud (latensi pengguna di Indonesia vs ketersediaan free tier Render/Neon/Supabase).
-3. Commit, push, buat PR ke `main`.
+2. Buat 3 file di folder `docs/adr/` (mengikuti template P9 hal. 14: judul kalimat keputusan, `Status: Diusulkan | Diterima`, `Tanggal`, **Konteks berangka**, **Keputusan**, **Alternatif yang ditolak + skor matriks**, dan **Konsekuensi +/-**):
+   - `docs/adr/0001-pilihan-compute.md`: turunkan langsung dari matriks C.4 & uji kepekaan C.5 di `docs/keputusan.md` (cantumkan seluruh alternatif yang ditolak beserta skornya, serta risiko dari hasil uji kepekaan ±10 poin dan lock-in).
+   - `docs/adr/0002-database-terkelola.md`: alasan memakai PostgreSQL 17 terkelola (Neon) memakai angka volume data 1 tahun (+ backup) dari `docs/kebutuhan.md` Bag. 3 dan regulasi C.1.
+   - `docs/adr/0003-pilihan-region.md`: alasan pemilihan provider & kode region dikaitkan dengan regulasi C.1 (UU PDP, PP 71/2019), serta **wajib jelaskan di Konsekuensi** perbedaan lingkungan latihan (data contoh, bukan data pribadi sungguhan) vs rancangan produksi organisasi (P9 hal. 12).
+3. Commit, push, buat PR ke `main` (setelah angka & skor dipastikan sama dengan `docs/keputusan.md` & `docs/kebutuhan.md`).
+4. **Kompilasi `Kelompok10_Praktikum9.pdf`:**
+   - Buka halaman GitHub `README.md`, `docs/kebutuhan.md`, `docs/keputusan.md`, `docs/arsitektur.md` (diagram tampil gambar), dan ketiga ADR → cetak ke PDF (`Ctrl/Cmd+P`).
+   - Gabungkan bersama halaman awal (identitas, Tabel 0 untuk 5 anggota, Tabel Kontribusi 5 anggota), screenshot Collaborators (Davin), screenshot Spreadsheet matriks (Anggota 2), screenshot diagram GitHub (Anggota 3), dan screenshot daftar `Pull requests > Closed` (terlihat 5 anggota membuat & me-review PR).
+
+---
+
+### Tugas P10 · Uji Pulih MTTR (3×), Pantau Deploy Render & Laporan P10 *(P10 Bagian F.3 & Laporan)*
+1. **Uji Pulih 3 Kali di Codespace/Lokal (P10 F.3):**
+   - Pastikan compose jalan (`docker compose up -d --wait`).
+   - Buka **Terminal 1:** jalankan `bash tests/pantau.sh`.
+   - Buka **Terminal 2:** buat gangguan terkendali dengan mematikan DB selama ±20 detik lalu menyalakannya lagi, ulangi **3 kali**, dan catat jam gangguan & jam kode `200` pertama tiap uji:
+     ```bash
+     docker compose stop db    # catat jam mulai gangguan
+     # tunggu ±20 detik
+     docker compose start db   # amati jam 200 pertama di Terminal 1
+     ```
+   - Hitung waktu pulih per uji dan rata-ratanya (**MTTR dalam detik**). Ambil **screenshot kedua terminal**!
+2. **Pantau Rolling Deploy Render:**
+   - Saat Davin memicu *Manual Deploy › Deploy latest reference* di Render, jalankan:
+     ```bash
+     URL=https://<ALAMAT-RENDER-KELOMPOK> bash tests/pantau.sh
+     ```
+   - Catat apakah ada kode selain `200` selama deploy berlangsung hingga selesai, lalu ambil **screenshot terminal `pantau.sh`**.
+3. Kirim angka Tabel 4 & screenshot F.3 ke **Anggota 1** (`docs/pengujian.md`), bantu isi **Tabel L** dan draf jawaban diskusi G.2 (no. 2, 3, 6), lalu **kompilasi `Kelompok10_Praktikum10.pdf`** (halaman awal, Tabel 0 & Tabel Kontribusi 5 anggota, seluruh screenshot bertanda nama pemilik, isi akhir `.github/workflows/ci.yml`, Tabel L & Tabel 1–6, grafik `p95 vs VU`, jawaban G.2, serta kesimpulan 3–5 kalimat).
 
 ---
 

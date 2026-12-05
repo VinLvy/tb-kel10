@@ -12,8 +12,10 @@
 
 | Urutan | Nama Branch | Isi Pekerjaan | Minimal Commit | Membuka Jalan Untuk |
 |---|---|---|---|---|
-| 1 | `davin/kebutuhan-awal` | Baseline `docker stats` & `docs/kebutuhan.md` Bag. 1–3 | 1 commit | Anggota 1 (`a1/kebutuhan`) |
-| 2 | `davin/kasus-inti` | Migrasi DB, Model, Controller Auth/Transaksi, Upload S3, `routes/kasus.php` | 2–4 commit | Anggota 1–4 (`web/` Fase 2) |
+| 1 | `davin/kebutuhan-awal` | Baseline `docker stats` & `docs/kebutuhan.md` Bag. 1–3 (format P9 B.1–B.3) | 1–2 commit (PR #8, #9 ✅) | Anggota 1 (`a1/kebutuhan`) |
+| 2 | `davin/persiapan-p9-p10` | Lengkapi username, Aplikasi Dasar di `README.md`, selaraskan `ROADMAP.md` & `panduan/` | 1 commit | Semua (P9 & P10) |
+| 3 | `uji/health-rusak` | Simulasi PR merah P10 B.6 (ditutup tanpa merge) | 1 commit (Close PR) | Bukti P10 B.6 |
+| 4 | `davin/kasus-inti` | Migrasi DB, Model, Controller Auth/Transaksi, Upload S3, `routes/kasus.php` | 2–4 commit | Anggota 1–4 (`web/` Fase 2) |
 | 3 | `davin/observability-alert` | Update `alert-rules.yaml`, `slo-dashboard.json`, hitung SLO | 1 commit | Anggota 2 (`a2/postmortem-latihan`) & Anggota 3 (`a3/runbook`) |
 | 4 | `davin/hardening-apache` | Tambah header HSTS & CSP di `web/docker/apache.conf` + ukur k6 | 1 commit | Anggota 3 (`a3/optimasi`) |
 | 5 | `davin/kasus-event` | Job & Jadwal idempoten Kasus 10 (`SQS`) + ADR `0004` | 1–2 commit | Anggota 3 (`a3/arsitektur-final`) |
@@ -24,9 +26,10 @@
 
 ## A. Sisa Checklist Fase 0 (Sebelum Anggota 1–4 Mulai PR)
 
-1. **Invite 4 anggota** di GitHub `VinLvy/tb-kel10` → **Settings → Collaborators → Add people** (pastikan semua accept & aktifkan **2FA**).
-2. **Aktifkan Ruleset `main`:** **Settings → Rules → Rulesets → New branch ruleset** → centang **Require a pull request before merging** dan **Require status checks to pass** (`build-test-deploy`).
-3. **Lengkapi username GitHub & lapor PJ Matkul:** Nama dan NPM ke-4 anggota sudah tercantum (diurutkan NPM terbesar→terkecil). Setelah 4 teman mengirim Username GitHub masing-masing, perbarui tabel di [ROADMAP.md](../ROADMAP.md) & [README.md](../README.md) lewat PR, lalu laporkan nomor kelompok, NIM & nama setiap anggota, serta kasus (**Portal Berita Kampus**) ke PJ Matkul.
+1. **Invite 4 anggota** di GitHub `VinLvy/tb-kel10` → **Settings → Collaborators → Add people** (pastikan semua accept, aktifkan **2FA**, dan ambil **screenshot Collaborators** untuk laporan P9 A.3).
+2. **Aktifkan Ruleset `main`:** **Settings → Rules → Rulesets → New branch ruleset** → centang **Require a pull request before merging** (`Required approvals: 1`), **Restrict deletions**, **Block force pushes**, dan **Require status checks to pass** (`build-test-deploy`). Ambil **screenshot ruleset** + bukti penolakan push langsung ke `main` (P10 A.3).
+3. **Lengkapi username GitHub & lapor PJ Matkul:** Setelah **Anggota 3 (Zulfa)** menerima undangan Collaborator dan mengirim Username GitHub-nya, perbarui barisnya di [ROADMAP.md](../ROADMAP.md) & [README.md](../README.md) lewat PR, lalu pastikan kelompok + kasus (**Portal Berita Kampus**) sudah tercatat di PJ Matkul.
+4. **Wajib review PR teman:** Selama anggota lain membuka PR di P9 dan P10, kamu wajib ikut me-review (**Approve**) minimal 1 PR teman.
 
 ---
 
@@ -56,20 +59,24 @@
 4. **Deploy Cloud Gratis (Neon + Supabase + Render):**
    - **Neon:** Buat project PostgreSQL 17 → salin connection string **pooled** (`?sslmode=require`).
    - **Supabase Storage:** Buat bucket **Private** → ambil `Endpoint`, `Region`, dan `S3 Access Key`.
-   - **GHCR & Render:** Pastikan package GHCR di GitHub diset **Public**. Buat `APP_KEY` via `docker compose run --rm --entrypoint php app artisan key:generate --show`. Buat Web Service Render dari image `ghcr.io/vinlvy/tb-kel10:<tag>`, isi env (`APP_KEY`, `APP_PEMILIK`, `APP_URL`, `DATABASE_URL`, `MIGRASI_SAAT_START=1`, `JALANKAN_WORKER=1`, `AWS_*`), Health Check `/health`.
-   - **Auto-Deploy:** Tambahkan Secret `RENDER_DEPLOY_HOOK` & Variable `RENDER_ENABLED=true` di repo GitHub. Kirim URL Render ke **Anggota 1** (UptimeRobot) dan **Anggota 4** (`README.md`).
+   - **GHCR & Render:** Pastikan package GHCR di GitHub diset **Public** (**screenshot halaman paket P10 B.5**). Buat `APP_KEY` via `docker compose run --rm --entrypoint php app artisan key:generate --show`. Buat Web Service Render dari image `ghcr.io/vinlvy/tb-kel10:<tag>`, isi env (`APP_KEY`, `APP_PEMILIK`, `APP_URL`, `DATABASE_URL`, `MIGRASI_SAAT_START=1`, `JALANKAN_WORKER=1`, `AWS_*`), Health Check `/health` (**screenshot halaman service dengan nilai env disamarkan, P10 C.2**).
+   - **Auto-Deploy & Bukti P10 (B.4, B.6, C.4–C.6):**
+     - Tambahkan Secret `RENDER_DEPLOY_HOOK` (**screenshot daftar secret P10 C.4**) & Variable `RENDER_ENABLED=true` di repo GitHub.
+     - Ambil **screenshot tab Actions** untuk run PR (step Push/Deploy dilewati) dan run `main` hijau penuh (B.4), serta log step Deploy + tab Events Render (C.5).
+     - **Bukti P10 C.6:** Isi 3 nama di aplikasi Render → picu re-deploy lewat PR kecil (mis. rapikan `README.md`) → **screenshot sebelum & sesudah** yang membuktikan data tetap tersimpan di Neon.
+     - **Bukti P10 B.6 (Simulasi PR Rusak):** Buat branch `uji/health-rusak`, ubah sementara rute `/health` atau gagalkan cek test di `tests/fungsional.sh`, push & buka PR → tunggu step `Test` **merah** & tombol merge terkunci (**screenshot run merah**), lalu **Close pull request (jangan di-merge)** dan hapus branch-nya.
+     - Kirim URL Render ke **Anggota 1** (UptimeRobot) dan **Anggota 4** (`README.md` & uji `pantau.sh`).
 
 ---
 
-### Tahap 3 · Load Test Berat (`k6`) & Uji Pemulihan MTTR
-*(Hanya di Codespaces/lokal — jangan tembak URL Render).*
-1. Jalankan beban `50` & `100` VU ke rute kasus / `/api/...`:
-   ```bash
-   docker run --rm -i --network tb-kel10_default -e URL=http://app:8080 -e RUTE=/tamu \
-     grafana/k6:1.8.2 run --vus 50 --duration 1m - < tests/k6/uji.js
-   ```
-   *(Ulangi untuk `--vus 100`).*
-2. Uji MTTR 3 kali: jalankan `bash tests/pantau.sh` di terminal 1, lalu di terminal 2 matikan DB 20 detik (`docker compose stop db`, tunggu, lalu `docker compose start db`). Catat waktu pulih dan kirim semua angka ke **Anggota 1** untuk `docs/pengujian.md`.
+### Tahap 3 · Koordinasi Uji P10 (Bersama Anggota 1–4)
+*(Hanya di Codespaces/lokal untuk beban berat — jangan menembak URL Render dengan k6).*
+1. Pastikan **Anggota 1** sudah me-merge PR awal `docs/pengujian.md` (**Tabel 1**) **sebelum** uji D.2–F dimulai.
+2. Koordinasikan eksekusi P10 ke seluruh anggota (atau ulangi sebagai pembanding):
+   - **Anggota 2:** Uji fungsional `curl` ke Render & lokal (`F-07` DB mati) + kasus negatif `nama[]=x` (**D.2–D.3**).
+   - **Anggota 3:** Smoke test `k6` 1 VU + beban bertahap `25 → 50 → 100 VU` ke `http://app:8080`, grafik `p95 vs VU`, & titik lutut (**E.1–E.4**).
+   - **Anggota 4:** Uji pulih DB mati 3× (`bash tests/pantau.sh` + `docker compose stop/start db`) untuk hitung MTTR + uji `pantau.sh` ke Render saat *Manual Deploy* (**F.3**).
+   - **Anggota 1:** Pasang UptimeRobot ke `<URL_RENDER>/health` (24–48 jam lalu **Pause**), hitung uptime, dan gabungkan Tabel 1–6 + jawaban G.2 ke `docs/pengujian.md`.
 
 ---
 
