@@ -164,10 +164,30 @@ Perhitungan di bawah memakai pola akses harian Portal Berita Kampus: setiap peng
 
 ## 4. Target Layanan (Non-Fungsional)
 
-*(Bagian ini akan dilengkapi oleh Anggota 1 — Ahmad Elifia Ashari pada branch `a1/kebutuhan` setelah PR ini masuk `main`.)*
+Portal Berita Kampus pada tugas ini diasumsikan digunakan oleh Perguruan Tinggi Swasta (PTS) sehingga termasuk lingkup privat. Asumsi ini digunakan sebagai dasar pertimbangan regulasi dan keputusan arsitektur cloud pada dokumen selanjutnya.
+| Parameter | Traget | Alasan |
+|---|---|---|
+| Uptime | 99,9%	| Setara toleransi downtime sekitar 43 menit per bulan dan sesuai target layanan pada Modul P9. |
+| Latency p95 halaman utama	| < 2 detik | Tetap responsif pada beban hingga 100 VU dan selaras dengan rencana pengujian P10. |
+| RPO (Recovery Point Objective)	| 15 menit	| Kehilangan data maksimal 15 menit terakhir masih dapat diterima untuk artikel, komentar, dan aktivitas redaksi. |
+| RTO (Recovery Time Objective)	| 1 jam	| Layanan harus dapat dipulihkan dalam waktu maksimal 1 jam setelah gangguan kritis. |
+| Ketersediaan backup |	Backup otomatis harian + retensi minimal 7 hari | Mendukung pemulihan data akibat kesalahan operasional maupun kegagalan sistem. |
+Kebutuhan non-fungsional tambahan:
+  - Seluruh komunikasi aplikasi menggunakan HTTPS/TLS.
+  - Foto berita disimpan pada object storage kompatibel S3 dan tidak disimpan permanen pada filesystem container.
+  - Endpoint kesehatan (/health dan /healthz) harus tersedia untuk keperluan monitoring dan otomatisasi deployment.
+  - Sistem harus mampu menangani lonjakan akses hingga 100 RPS dengan memanfaatkan cache HTTP, object storage, dan horizontal scaling aplikasi.
 
 ---
 
 ## 5. Daftar Kebutuhan Fungsional Kasus 10
 
-*(Bagian ini akan dilengkapi oleh Anggota 1 — Ahmad Elifia Ashari pada branch `a1/kebutuhan` setelah PR ini masuk `main`.)*
+| ID | Aktor | Fitur | Proritas |
+|---|---|---|---|
+| F-01	| Pembaca Publik	| Melihat daftar berita kampus terbaru beserta ringkasan dan foto sampul. |	Tinggi |
+| F-02	| Pembaca Publik	| Membaca detail artikel berita dan mengakses foto atau lampiran yang dipublikasikan.	| Tinggi |
+| F-03	| Pembaca Publik	| Mengakses feed atau API JSON publik untuk daftar berita terbaru.	| Sedang |
+| F-04	| Penulis / Redaksi	| Membuat, mengubah, menerbitkan, dan menghapus artikel berita setelah login.	| Tinggi |
+| F-05	| Penulis / Redaksi	| Mengunggah dan mengelola foto atau lampiran berita yang tersimpan pada object storage.	| Tinggi |
+| F-06	| Administrator |	Memantau kesehatan layanan melalui endpoint monitoring serta mengelola proses backup dan pemulihan.	| Tinggi |
+| F-07	| Administrator	| Mengelola akun pengguna, peran, dan hak akses sistem.	| Sedang |
