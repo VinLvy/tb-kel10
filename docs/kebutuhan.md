@@ -164,10 +164,58 @@ Perhitungan di bawah memakai pola akses harian Portal Berita Kampus: setiap peng
 
 ## 4. Target Layanan (Non-Fungsional)
 
-*(Bagian ini akan dilengkapi oleh Anggota 1 — Ahmad Elifia Ashari pada branch `a1/kebutuhan` setelah PR ini masuk `main`.)*
+### 4.1 Konteks Asumsi Organisasi: PTS (Lingkup Privat)
+Portal Berita Kampus diasumsikan beroperasi untuk **Perguruan Tinggi Swasta (PTS)** sebagai badan hukum privat/yayasan. Dalam konteks tata kelola sistem elektronik di Indonesia, sistem dikategorikan sebagai **PSE Lingkup Privat** (mengacu pada PP 71/2019 serta prinsip pelindungan data pribadi UU PDP 27/2022 dan PP 33/2026). Implikasi terhadap target layanan non-fungsional meliputi:
+1. **Klasifikasi & Perlindungan Data:** Artikel berita dan foto liputan bersifat informasi publik, sedangkan data akun redaksi (`users`), kredensial sesi, draf berita, dan log akses merupakan data pribadi/internal yang wajib dilindungi menggunakan autentikasi sesi terenkripsi (`HTTPS`/TLS), koneksi database terenkripsi (`?sslmode=require`), serta tautan unduh bertanda tangan (`signed` URL) atau bucket privat.
+2. **Fleksibilitas & Efisiensi Cloud:** Karena tidak terikat aturan khusus pusat data instansi pemerintahan (PSE Lingkup Publik), sistem dapat memanfaatkan layanan cloud terkelola/publik yang efisien biaya bagi PTS (seperti Render, Neon PostgreSQL, dan Supabase Storage), dengan tetap menjaga portabilitas data melalui `pg_dump` dan standar S3 agar tidak terkunci pada satu vendor (*vendor lock-in*).
+
+### 4.2 Matriks Target Layanan Non-Fungsional (SLO / SLA)
+Seluruh target berikut ditetapkan dengan angka terukur sebagai acuan perancangan arsitektur, konfigurasi alert, serta kriteria lulus pengujian beban (`tests/k6/uji.js`) dan pemulihan:
+
+| Kategori | Metrik Target | Nilai Target | Metode Pengukuran & Strategi Pencapaian |
+|---|---|---|---|
+| **Ketersediaan (*Availability*)** | **Uptime layanan bulanan** | **`99,9%`** *(maks. downtime `~43,2 menit/bulan`)* | Pemantauan HTTP(s) berkala setiap 5 menit ke `GET /health` (UptimeRobot); dukungan *zero-downtime deploy*, replika horizontal (`2–6` pod), dan *liveness probe* `/healthz`. |
+| **Kinerja (*Latency*)** | **Waktu respon `p95`** | **`< 2 detik`** *(pada beban puncak hingga `100 VU` / `50–100 RPS`)* | Pemisahan rute baca-saja ke grup `publik` (`Cache-Control: public, max-age=60`), *reverse-proxy cache* Nginx (`HIT`), OPcache PHP, dan *connection pooling* PostgreSQL. *(Margin uji lokal `tests/k6/uji.js` 10 VU memakai batas lebih ketat `< 1 detik`)*. |
+| **Keandalan (*Error Rate*)** | **Tingkat kegagalan HTTP `5xx`** | **`< 1%`** pada kondisi puncak | Validasi input ketat, antrean asinkron (`queue:work`) untuk tugas non-kritis, serta halaman `503` ramah + `Retry-After: 60` saat DB terputus. Alert Grafana aktif jika error rate `5xx > 5%` selama `30 detik`. |
+| **Pemulihan Data (*RPO*)** | **Recovery Point Objective** | **`15 menit`** | Snapshot/PITR (*Point-in-Time Recovery*) PostgreSQL terkelola (Neon) berkala serta pencadangan objek media S3 (`storage-backup`) sehingga data artikel dan foto maksimal hanya tertinggal 15 menit saat insiden berat. |
+| **Pemulihan Layanan (*RTO*)** | **Recovery Time Objective** | **`1 jam`** *(`60 menit`)* | Runbook pemulihan terstruktur: re-deploy image container (`GHCR` + `MIGRASI_SAAT_START=1`), *restore* snapshot/branch database (`pg_restore`/Neon), serta *graceful degradation* sementara selama proses pemulihan. |
+| **Kapasitas & Skalabilitas** | **Daya tampung beban viral** | **Hingga `10.000` pengguna/hari & *burst* `50–100 RPS`** | Menahan lonjakan 30%–40% trafik harian dalam jendela 10 menit melalui Nginx *micro-caching* pada grup `publik` dan penskalaan `WORKERS=4` (HPA CPU `60%`). |
+| **Keamanan & Integritas** | **Proteksi akses & media** | **`0` temuan kritis/secret; unggahan maks. `2 MB`** | CSRF & sesi pada grup `web` + `auth`, validasi isi berkas (`jpg/jpeg/png`, `2048 KB`), penamaan acak objek S3, serta pemeriksaan otomatis CI (`Larastan level 5`, `Semgrep`, `Trivy`). |
 
 ---
 
 ## 5. Daftar Kebutuhan Fungsional Kasus 10
 
-*(Bagian ini akan dilengkapi oleh Anggota 1 — Ahmad Elifia Ashari pada branch `a1/kebutuhan` setelah PR ini masuk `main`.)*
+Kebutuhan fungsional Portal Berita Kampus dibagi berdasarkan tiga aktor utama pada Subbagian 1.2 dan diselaraskan dengan batasan grup rute starter (`publik`, `api`, `web` + `auth`, `sehat`).
+
+### 5.1 Pembaca Publik
+*Aktor tanpa login yang mengakses konten berita secara baca-saja melalui grup rute `publik`, `api`, dan mekanisme cache HTTP.*
+
+| ID | Aktor | Fitur | Deskripsi & Ketentuan Teknis | Prioritas |
+|---|---|---|---|---|
+| **KF-P01** | Pembaca Publik | Melihat daftar berita terbaru | Menampilkan maksimal 20 berita berstatus terbit terbaru (judul, ringkasan, tanggal terbit, gambar sampul) pada `GET /berita` (grup `publik`, tanpa sesi/cookie/`@csrf`, header `Cache-Control: public, max-age=60`). | **Tinggi (Must Have)** |
+| **KF-P02** | Pembaca Publik | Membaca detail artikel berita | Menampilkan isi lengkap artikel berita berdasarkan *slug* unik pada `GET /berita/{slug}` (grup `publik`, baca-saja, dapat di-cache oleh Nginx saat terjadi lonjakan pembaca viral). | **Tinggi (Must Have)** |
+| **KF-P03** | Pembaca Publik | Melihat foto liputan berita | Memuat foto sampul/lampiran berita dari *object storage* kompatibel S3 (Floci lokal / Supabase Storage produksi) dengan header cache yang tepat dan tanpa mengakses disk lokal container. | **Tinggi (Must Have)** |
+| **KF-P04** | Pembaca Publik | Mengakses feed JSON berita publik | Menyediakan daftar ringkasan berita terbaru dalam format JSON melalui `GET /api/berita` (grup `api`, tanpa sesi/CSRF) untuk konsumsi klien maupun pengujian beban (`k6`) dan fungsional (`curl`). | **Tinggi (Must Have)** |
+| **KF-P05** | Pembaca Publik | Menerima halaman error ramah saat DB mati | Menampilkan halaman HTML `503` ramah (atau JSON `503` pada rute `/api/*`) disertai header `Retry-After: 60` ketika koneksi PostgreSQL gagal/timeout, tanpa membocorkan informasi sensitif server. | **Sedang (Should Have)** |
+
+### 5.2 Penulis / Redaksi Kampus
+*Aktor internal PTS yang wajib terautentikasi melalui grup rute `web` + `auth` (Laravel Breeze) dengan sesi PostgreSQL dan token CSRF.*
+
+| ID | Aktor | Fitur | Deskripsi & Ketentuan Teknis | Prioritas |
+|---|---|---|---|---|
+| **KF-R01** | Penulis / Redaksi | Login, logout & kelola akun redaksi | Masuk ke dasbor redaksi (`/login`), mengakhiri sesi (`/logout`), dan memperbarui profil pengguna (`/profile`) menggunakan autentikasi sesi terproteksi `@csrf`. | **Tinggi (Must Have)** |
+| **KF-R02** | Penulis / Redaksi | Menulis & menerbitkan artikel berita | Membuat artikel baru (judul, *slug*, ringkasan, isi teks, status draf/terbit) melalui formulir `POST /berita` (`web` + `auth`) dengan validasi input berbahasa Indonesia. | **Tinggi (Must Have)** |
+| **KF-R03** | Penulis / Redaksi | Mengunggah foto sampul / lampiran berita | Mengunggah gambar liputan (`jpg`/`jpeg`/`png`, batas maksimal `2 MB` / `2048 KB`, validasi isi berkas `mimes`/`mimetypes`) langsung ke disk `s3` dengan nama file acak buatan server. | **Tinggi (Must Have)** |
+| **KF-R04** | Penulis / Redaksi | Mengedit & menghapus artikel berita | Memperbarui teks artikel, mengubah status publikasi (draf/terbit), mengganti foto sampul, atau menghapus berita beserta pembersihan objek foto di S3 oleh redaksi yang berwenang. | **Tinggi (Must Have)** |
+| **KF-R05** | Penulis / Redaksi | Notifikasi & rekap publikasi asinkron | Menjalankan pengiriman notifikasi publikasi secara asinkron lewat worker antrean (`queue:work` / SQS) secara idempoten serta penjadwalan rekap harian (`schedule:work`) tanpa menghambat respons halaman penulis. | **Sedang (Should Have)** |
+
+### 5.3 Administrator / Tim Operasional
+*Aktor pengelola infrastruktur, pemantauan kesehatan layanan, keamanan, dan pemulihan sistem.*
+
+| ID | Aktor | Fitur | Deskripsi & Ketentuan Teknis | Prioritas |
+|---|---|---|---|---|
+| **KF-A01** | Administrator | Memantau status kesehatan sistem | Memeriksa ketersediaan aplikasi dan koneksi PostgreSQL melalui `GET /health` (`{"status":"ok","db":"ok"}`) serta status hidup container melalui `GET /healthz` untuk *healthcheck* Render/K8s dan UptimeRobot. | **Tinggi (Must Have)** |
+| **KF-A02** | Administrator | Memantau metrik, trace & alert SLA | Mengamati latensi `p95`, laju permintaan (RPS), trace permintaan lambat, dan notifikasi alert (error rate `5xx > 5%` selama 30 detik) melalui dashboard OpenTelemetry + Prometheus + Tempo + Grafana. | **Tinggi (Must Have)** |
+| **KF-A03** | Administrator | Menjalankan backup & pemulihan (DR) | Melakukan pencadangan berkala dan uji pemulihan database PostgreSQL (`pg_dump`/`pg_restore` atau snapshot Neon) serta bucket cadangan media (`storage-backup`) sesuai target RPO `15 menit` dan RTO `1 jam`. | **Tinggi (Must Have)** |
+| **KF-A04** | Administrator | Mengelola deployment, secret & kapasitas | Mengatur variabel lingkungan sensitif di luar repositori, mengaktifkan migrasi otomatis saat start (`MIGRASI_SAAT_START=1`), serta menyetel `WORKERS` Apache, cache Nginx, dan replika HPA sesuai beban kampus. | **Sedang (Should Have)** |
