@@ -28,7 +28,7 @@
 
 1. **Invite 4 anggota** di GitHub `VinLvy/tb-kel10` → **Settings → Collaborators → Add people** (pastikan semua accept, aktifkan **2FA**, dan ambil **screenshot Collaborators** untuk laporan P9 A.3).
 2. **Aktifkan Ruleset `main`:** **Settings → Rules → Rulesets → New branch ruleset** → centang **Require a pull request before merging** (`Required approvals: 1`), **Restrict deletions**, **Block force pushes**, dan **Require status checks to pass** (`build-test-deploy`). Ambil **screenshot ruleset** + bukti penolakan push langsung ke `main` (P10 A.3).
-3. **Lengkapi username GitHub & lapor PJ Matkul:** Setelah **Anggota 3 (Zulfa)** menerima undangan Collaborator dan mengirim Username GitHub-nya, perbarui barisnya di [ROADMAP.md](../ROADMAP.md) & [README.md](../README.md) lewat PR, lalu pastikan kelompok + kasus (**Portal Berita Kampus**) sudah tercatat di PJ Matkul.
+3. **Username GitHub & lapor PJ Matkul:** Username GitHub seluruh anggota (termasuk `@ulin-26` untuk Anggota 3) sudah lengkap di [ROADMAP.md](../ROADMAP.md) & [README.md](../README.md); pastikan kelompok + kasus (**Portal Berita Kampus**) sudah tercatat di PJ Matkul.
 4. **Wajib review PR teman:** Selama anggota lain membuka PR di P9 dan P10, kamu wajib ikut me-review (**Approve**) minimal 1 PR teman.
 
 ---
@@ -69,14 +69,20 @@
 
 ---
 
-### Tahap 3 · Koordinasi Uji P10 (Bersama Anggota 1–4)
+### Tahap 3 · Koordinasi & Penulisan Utama P10 *(Davin Pegang Porsi Berat agar Teman Hemat Token)*
 *(Hanya di Codespaces/lokal untuk beban berat — jangan menembak URL Render dengan k6).*
-1. Pastikan **Anggota 1** sudah me-merge PR awal `docs/pengujian.md` (**Tabel 1**) **sebelum** uji D.2–F dimulai.
-2. Koordinasikan eksekusi P10 ke seluruh anggota (atau ulangi sebagai pembanding):
-   - **Anggota 2:** Uji fungsional `curl` ke Render & lokal (`F-07` DB mati) + kasus negatif `nama[]=x` (**D.2–D.3**).
-   - **Anggota 3:** Smoke test `k6` 1 VU + beban bertahap `25 → 50 → 100 VU` ke `http://app:8080`, grafik `p95 vs VU`, & titik lutut (**E.1–E.4**).
-   - **Anggota 4:** Uji pulih DB mati 3× (`bash tests/pantau.sh` + `docker compose stop/start db`) untuk hitung MTTR + uji `pantau.sh` ke Render saat *Manual Deploy* (**F.3**).
-   - **Anggota 1:** Pasang UptimeRobot ke `<URL_RENDER>/health` (24–48 jam lalu **Pause**), hitung uptime, dan gabungkan Tabel 1–6 + jawaban G.2 ke `docs/pengujian.md`.
+1. **Siapkan draf `docs/pengujian.md` (Tabel 1) untuk Anggota 1:** Turunkan kriteria lulus berangka dari `docs/kebutuhan.md` Bag. 4 (pastikan batas `p95` selaras dengan `tests/k6/uji.js`), kirim draf Tabel 1 ke **Anggota 1** agar dia cukup merge PR `a1/pengujian-awal` **sebelum** uji D.2–F dimulai.
+2. **Bagian B.3–B.6 & C.1–C.6 sudah di tangan Davin:**
+   - Ambil screenshot `docker compose up -d --build --wait` + `curl -fsS localhost:8080/health` (B.3), tab Actions run PR & run `main` (B.4), paket GHCR Public (B.5).
+   - Setup Neon, Supabase Storage, Web Service Render, secret `RENDER_DEPLOY_HOOK`, dan `RENDER_ENABLED=true` (C.1–C.5).
+   - Jalankan PR simulasi rusak `uji/health-rusak` (B.6: merah di Test lalu **Close pull request** tanpa merge).
+   - Isi 3 nama di Render sebelum & sesudah PR kecil `a4/update-url-render` milik Anggota 4 untuk bukti **C.6** (data tetap ada di Neon).
+3. **Koordinasikan eksekusi ringan teman (perintah sudah siap copy-paste di panduan masing-masing):**
+   - **Anggota 1:** Pasang UptimeRobot ke `<URL_RENDER>/health` (24–48 jam lalu **Pause**), hitung uptime (F.1–F.2).
+   - **Anggota 2:** Jalankan `curl` D.2–D.3 & `tests/fungsional.sh` + 1 PR kecil `a2/uji-f04` (tambah/catat cek eksplisit `nama[]=x`).
+   - **Anggota 3:** Buat 1 PR kecil `a3/k6-threshold` (jika perlu selaraskan `tests/k6/uji.js` dengan Tabel 1), lalu jalankan `k6` 1/25/50/100 VU ke `http://app:8080` + buat grafik `p95 vs VU` (E.1–E.4).
+   - **Anggota 4:** Jalankan uji pulih DB mati 3× (`bash tests/pantau.sh` + `docker compose stop/start db`) & pantau *Manual Deploy* Render (F.3), lalu buka PR `a4/update-url-render` mengisi URL Render di `README.md`.
+4. **Susun draf akhir `docs/pengujian.md`:** Setelah seluruh angka & screenshot dari Anggota 1–4 masuk, bantu susunkan draf **Tabel L, Tabel 2–6, dan 6 jawaban diskusi G.2** yang dikaitkan dengan bukti angka kelompok, lalu kirim ke **Anggota 1** untuk di-commit pada PR `a1/pengujian` (sebelum **Anggota 4** kompilasi `Kelompok10_Praktikum10.pdf`).
 
 ---
 

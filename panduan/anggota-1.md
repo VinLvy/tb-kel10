@@ -125,27 +125,24 @@ docker compose run --rm --build uji
 
 ---
 
-### Tugas 3 · Kriteria Uji Awal, Uptime Monitor & Lengkapi `docs/pengujian.md` *(Selaras Modul P10)*
-1. **Langkah 1 — Buat & Merge Tabel 1 SEBELUM Tes Dimulai (`a1/pengujian-awal`, Wajib P10 D.1!):**
-   - Ambil update `main`, buat branch `a1/pengujian-awal`, lalu buat file `docs/pengujian.md` yang berisi **Tabel 1 (Kebutuhan P9 → Skenario Uji → Kriteria Lulus berangka)** sesuai angka di `docs/kebutuhan.md` Bag. 4 (jumlah VU puncak maks. 100 VU).
+### Tugas 3 · Kriteria Uji Awal, Uptime Monitor & Merge `docs/pengujian.md` *(Selaras Modul P10 — Tanpa Perlu AI)*
+> **Catatan Hemat Token:** Draf teks Tabel 1, Tabel L, Tabel 2–6, dan jawaban diskusi G.2 disiapkan oleh **Davin**. Kamu cukup menyalin draf ke file, mengisi angka hasil UptimeRobot, lalu membuat PR & memasang monitor.
+
+1. **Langkah 1 — Merge Tabel 1 SEBELUM Tes Dimulai (`a1/pengujian-awal`, Wajib P10 D.1!):**
+   - Ambil update `main`, buat branch `a1/pengujian-awal`, lalu buat file `docs/pengujian.md` berisi **Tabel 1 (Kebutuhan P9 → Skenario Uji → Kriteria Lulus berangka)** memakai draf yang dikirim Davin (sesuai angka `docs/kebutuhan.md` Bag. 4, maksimal 100 VU).
    - Commit, push, buat PR, dan **pastikan PR ini sudah di-merge ke `main` sebelum teman-teman memulai uji D.2–F!**
 2. **Langkah 2 — Pasang Uptime Monitor (Begitu Aplikasi Render Live, P10 F.1–F.2):**
    - Daftar akun gratis di **UptimeRobot** (tanpa kartu kredit) → *New monitor* → tipe **HTTP(s)** ke `<URL_RENDER>/health` → interval **5 menit** → centang notifikasi email anggota.
    - Ambil **screenshot halaman pengaturan monitor** (P10 F.1).
    - Biarkan monitor berjalan **24–48 jam**, catat jumlah cek berhasil & gagal, hitung `uptime = cek berhasil ÷ total cek` (F.2), ambil screenshot hasil/grafik, lalu **WAJIB klik Pause** setelah data terkumpul agar kuota gratis Neon (100 CU-jam/bulan) tidak habis sebelum UAS!
-3. **Langkah 3 — Lengkapi `docs/pengujian.md` (`a1/pengujian`):**
+3. **Langkah 3 — Masukkan Hasil Tim & Draf G.2 ke `docs/pengujian.md` (`a1/pengujian`):**
    ```bash
    git switch main
    git pull origin main
    git switch -c a1/pengujian
    ```
-   Kumpulkan hasil uji dari **Davin** (Tabel L prod & bukti deploy), **Anggota 2** (`curl` D.2–D.3 & `tests/fungsional.sh`), **Anggota 3** (`k6` 1/25/50/100 VU + grafik `p95 vs VU` + titik lutut), dan **Anggota 4** (MTTR 3× + kode selama deploy Render), lalu lengkapi `docs/pengujian.md` dengan:
-   - **Tabel L** (Perbandingan Dev Compose vs Production Render).
-   - **Tabel 2** (Hasil uji fungsional minimal 6 test case termasuk kasus negatif) & temuan F-04.
-   - **Tabel 3** (Hasil load test `k6` 1, 25, 50, 100 VU).
-   - **Tabel 4** (Availability uptime & Reliability MTTR 3× + deploy Render).
-   - **Tabel 5** (Target vs Hasil: Lulus/Belum secara jujur) & **Tabel 6** (Usulan SLO awal).
-   - **Jawaban diskusi G.2** (6 pertanyaan diskusi kelompok dikaitkan dengan bukti sendiri).
+   - Kumpulkan angka & screenshot dari **Davin** (Tabel L prod & bukti deploy), **Anggota 2** (`curl` D.2–D.3), **Anggota 3** (`k6` 1/25/50/100 VU + grafik `p95 vs VU`), dan **Anggota 4** (MTTR 3× + kode deploy Render), lalu kirim ke grup/Davin.
+   - Salin draf **Tabel L, Tabel 2–6, dan 6 jawaban diskusi G.2** yang sudah dirapikan Davin ke `docs/pengujian.md` (pastikan angka UptimeRobot dari Langkah 2 sudah masuk di Tabel 4–6).
 4. Commit, push, buat PR ke `main`.
 
 ---

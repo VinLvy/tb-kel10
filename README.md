@@ -22,7 +22,7 @@ Buku tamu dasar mengacu pada repo [cc-25161562074-app](https://github.com/VinLvy
 | **Davin** | Davin Putra Fibrian | 25161562074 | `@VinLvy` | Lead Architect, Core Kasus 10, Deploy Cloud, Hardening, K8s, SQS, TF Neon |
 | **Anggota 1** | Ahmad Elifia Ashari | 25161562070 | `@ahmadelifia45-max` | Kebutuhan, Publik/API Kasus, Uptime & Pengujian, TF `storage-file`, Postmortem |
 | **Anggota 2** | Irene Patrisia Putri A.P | 25161562040 | `@irenepatrisiastudent-web` | Keputusan Cloud, Menu/Dasbor & `kasus.sh`, Keamanan, LB Nginx, TF `antrean`, Jaringan |
-| **Anggota 3** | Zulfa Ulin Nuha | 25161562015 | `@...` *(menyusul)* | Arsitektur C4, Uji PHPUnit, Runbook, Cache & Optimasi, TF `db-dev` |
+| **Anggota 3** | Zulfa Ulin Nuha | 25161562015 | `@ulin-26` | Arsitektur C4, Uji PHPUnit, Runbook, Cache & Optimasi, TF `db-dev` |
 | **Anggota 4** | Jessica Mutiara Indah Sari Kasea | 25161562005 | `@jessicamutiarakasea-ubhi` | 3 ADR Awal, Seeder & `README.md`, Biaya, TF `storage-backup`, Komponen, Laporan & Slide |
 
 ---

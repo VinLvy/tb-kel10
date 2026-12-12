@@ -9,11 +9,12 @@
 | Urutan | Nama Branch | Tugas | Minimal Commit | Kapan Bisa Mulai? |
 |---|---|---|---|---|
 | 1 | `a4/adr-awal` | Tulis 3 ADR awal di `docs/adr/0001..0003.md` | 1 commit (1 PR) | Draf sekarang; merge setelah sinkron angka `kebutuhan.md` & skor `keputusan.md` |
-| 2 | `a4/seeder-readme` | Buat `KasusSeeder.php` & update `README.md` | 1–2 commit (1 PR) | Setelah Davin merge `davin/kasus-inti` & deploy Render |
-| 3 | `a4/biaya` | Cek `docker stats` (rightsizing) & tulis `docs/biaya.md` | 1 commit (1 PR) | Setelah Kasus 10 jalan |
-| 4 | `a4/tf-backup-komponen` | Buat `infra/storage-backup/`, `docs/komponen.md`, tempel `terraform plan` ke `README.md` | 1–2 commit (1 PR) | Setelah 5 hasil `terraform plan` terkumpul |
+| 2 | `a4/update-url-render` | Isi URL Render live di `README.md` (PR kecil P10 sekaligus pemicu bukti C.6) | 1 commit (1 PR) | Setelah Davin selesai deploy Render |
+| 3 | `a4/seeder-readme` | Buat `KasusSeeder.php` & lengkapi info Kasus 10 di `README.md` | 1–2 commit (1 PR) | Setelah Davin merge `davin/kasus-inti` |
+| 4 | `a4/biaya` | Cek `docker stats` (rightsizing) & tulis `docs/biaya.md` | 1 commit (1 PR) | Setelah Kasus 10 jalan |
+| 5 | `a4/tf-backup-komponen` | Buat `infra/storage-backup/`, `docs/komponen.md`, tempel `terraform plan` ke `README.md` | 1–2 commit (1 PR) | Setelah 5 hasil `terraform plan` terkumpul |
 
-*(Ditambah Tugas 0 tes nyala, Tugas P10 uji pulih MTTR 3× + kompilasi `Kelompok10_Praktikum9.pdf` & `Kelompok10_Praktikum10.pdf`, Tugas 3 lab individu OTel, dan Tugas 5 susun berkas UAS — total **4 PR, minimal 4–6 commit + ikut review PR teman**).*
+*(Ditambah Tugas 0 tes nyala, Tugas P10 uji pulih MTTR 3× + kompilasi `Kelompok10_Praktikum9.pdf` & `Kelompok10_Praktikum10.pdf`, Tugas 3 lab individu OTel, dan Tugas 5 susun berkas UAS — total **5 PR, minimal 5–7 commit + ikut review PR teman**).*
 
 ---
 
@@ -94,7 +95,7 @@ docker compose up -d --wait
 
 ---
 
-### Tugas P10 · Uji Pulih MTTR (3×), Pantau Deploy Render & Laporan P10 *(P10 Bagian F.3 & Laporan)*
+### Tugas P10 · Uji Pulih MTTR (3×), Pantau Deploy Render & Laporan P10 *(P10 Bagian F.3 & Laporan — Copy-Paste Terminal)*
 1. **Uji Pulih 3 Kali di Codespace/Lokal (P10 F.3):**
    - Pastikan compose jalan (`docker compose up -d --wait`).
    - Buka **Terminal 1:** jalankan `bash tests/pantau.sh`.
@@ -104,14 +105,16 @@ docker compose up -d --wait
      # tunggu ±20 detik
      docker compose start db   # amati jam 200 pertama di Terminal 1
      ```
-   - Hitung waktu pulih per uji dan rata-ratanya (**MTTR dalam detik**). Ambil **screenshot kedua terminal**!
+   - Hitung waktu pulih per uji (`jam 200 pertama − jam gangguan`) dan rata-ratanya (**MTTR dalam detik**). Ambil **screenshot kedua terminal**!
 2. **Pantau Rolling Deploy Render:**
    - Saat Davin memicu *Manual Deploy › Deploy latest reference* di Render, jalankan:
      ```bash
      URL=https://<ALAMAT-RENDER-KELOMPOK> bash tests/pantau.sh
      ```
    - Catat apakah ada kode selain `200` selama deploy berlangsung hingga selesai, lalu ambil **screenshot terminal `pantau.sh`**.
-3. Kirim angka Tabel 4 & screenshot F.3 ke **Anggota 1** (`docs/pengujian.md`), bantu isi **Tabel L** dan draf jawaban diskusi G.2 (no. 2, 3, 6), lalu **kompilasi `Kelompok10_Praktikum10.pdf`** (halaman awal, Tabel 0 & Tabel Kontribusi 5 anggota, seluruh screenshot bertanda nama pemilik, isi akhir `.github/workflows/ci.yml`, Tabel L & Tabel 1–6, grafik `p95 vs VU`, jawaban G.2, serta kesimpulan 3–5 kalimat).
+3. **PR kecil P10 (`a4/update-url-render`):**
+   - Setelah Render live (dan Davin sudah mengisi 3 nama uji untuk C.6), buat branch `a4/update-url-render`, ganti baris `> **URL Demo Live:**` di [README.md](../README.md) dengan URL Render kelompok, commit, push, dan buat PR ke `main`. Merge PR ini otomatis memicu pipeline deploy baru untuk bukti **C.6**!
+4. Kirim catatan jam & MTTR 3× + screenshot F.3 ke **Davin / Anggota 1** (draf Tabel L & G.2 disiapkan Davin), lalu **kompilasi `Kelompok10_Praktikum10.pdf`** (halaman awal, Tabel 0 & Tabel Kontribusi 5 anggota, seluruh screenshot bertanda nama pemilik, isi akhir `.github/workflows/ci.yml`, Tabel L & Tabel 1–6 dari `docs/pengujian.md`, grafik `p95 vs VU`, jawaban G.2, serta kesimpulan 3–5 kalimat).
 
 ---
 

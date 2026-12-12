@@ -9,13 +9,14 @@
 | Urutan | Nama Branch | Tugas | Minimal Commit | Kapan Bisa Mulai? |
 |---|---|---|---|---|
 | 1 | `a3/arsitektur-v1` | Tulis `docs/arsitektur.md` v1 (C4 Konteks & Container) | 1 commit (1 PR) | Draf sekarang; merge setelah Provider·Region sama dg `keputusan.md` |
-| 2 | `a3/tf-db-dev` | Buat & uji folder `infra/db-dev/` | 1 commit (1 PR) | **Langsung sekarang (0 tunggu!)** |
-| 3 | `a3/kasus-phpunit` | Tulis `web/tests/Feature/Kasus/KasusTest.php` | 1–2 commit (1 PR) | Setelah Davin merge `davin/kasus-inti` |
-| 4 | `a3/runbook` | Tulis `docs/runbook.md` | 1 commit (1 PR) | Setelah deploy Render & alert ada |
-| 5 | `a3/optimasi` | Uji Cache Nginx & rangkum `docs/optimasi.md` | 1 commit (1 PR) | Setelah 5 eksperimen optimasi selesai |
-| 6 | `a3/arsitektur-final` | Tambah Sequence & Deployment diagram di `docs/arsitektur.md` | 1 commit (1 PR) | Setelah SQS & 5 folder `infra/` selesai |
+| 2 | `a3/k6-threshold` | Selaraskan `tests/k6/uji.js` dengan Tabel 1 `docs/pengujian.md` (PR kecil P10) | 1 commit (1 PR) | Setelah Tabel 1 `docs/pengujian.md` di-merge |
+| 3 | `a3/tf-db-dev` | Buat & uji folder `infra/db-dev/` | 1 commit (1 PR) | **Langsung sekarang (0 tunggu!)** |
+| 4 | `a3/kasus-phpunit` | Tulis `web/tests/Feature/Kasus/KasusTest.php` | 1–2 commit (1 PR) | Setelah Davin merge `davin/kasus-inti` |
+| 5 | `a3/runbook` | Tulis `docs/runbook.md` | 1 commit (1 PR) | Setelah deploy Render & alert ada |
+| 6 | `a3/optimasi` | Uji Cache Nginx & rangkum `docs/optimasi.md` | 1 commit (1 PR) | Setelah 5 eksperimen optimasi selesai |
+| 7 | `a3/arsitektur-final` | Tambah Sequence & Deployment diagram di `docs/arsitektur.md` | 1 commit (1 PR) | Setelah SQS & 5 folder `infra/` selesai |
 
-*(Ditambah Tugas 0 tes nyala, Tugas P10 load test `k6`, dan Tugas 3 lab individu OTel — total **6 PR, minimal 6–7 commit + ikut review PR teman**).*
+*(Ditambah Tugas 0 tes nyala, Tugas P10 load test `k6`, dan Tugas 3 lab individu OTel — total **7 PR, minimal 7–8 commit + ikut review PR teman**).*
 
 ---
 
@@ -100,9 +101,9 @@ docker compose up -d --wait
 
 ---
 
-### Tugas P10 · Load Test `k6` & Analisis Titik Lutut *(P10 Bagian E — Setelah Tabel 1 `docs/pengujian.md` di-Merge)*
+### Tugas P10 · Load Test `k6` & Grafik `p95 vs VU` *(P10 Bagian E — Copy-Paste Terminal)*
 *(Aturan wajib P10: **HANYA tembak compose di Codespaces/lokal `http://app:8080`, DILARANG keras menembak URL Render!**)*
-1. Cek `tests/k6/uji.js` — jika nilai `thresholds` (`p(95)<...`, `rate<...`) atau rute uji perlu disesuaikan dengan Tabel 1 `docs/pengujian.md`, ubah lewat branch/PR kecil terlebih dahulu.
+1. **PR kecil P10 (`a3/k6-threshold`):** Cek `tests/k6/uji.js` — selaraskan baris komentar/nilai `thresholds` (`p(95)<1000` atau `<2000` sesuai Tabel 1 `docs/pengujian.md`) lewat branch `a3/k6-threshold` → PR → merge ke `main` sebelum mulai menembak beban.
 2. Nyalakan compose lokal dan cek nama jaringan (`docker network ls`, biasanya `tb-kel10_default`):
    ```bash
    docker compose up -d --build --wait
@@ -119,7 +120,7 @@ docker compose up -d --wait
      grafana/k6:1.8.2 run --vus 25 --duration 1m - < tests/k6/uji.js
    # tunggu ±1 menit, ulangi --vus 50, tunggu ±1 menit, ulangi --vus 100
    ```
-5. Buat **Tabel 3** (rata-rata, `p95`, throughput req/s, error rate %, `THRESHOLDS`) dan **grafik garis `p95` vs `VU`** di Google Sheets/Excel (**screenshot grafik**, P10 E.4), cek kewajaran `req/s ≈ VU ÷ (1 + rata-rata detik)`, analisis **titik lutut**, lalu kirim semua angka & screenshot ke **Anggota 1** untuk `docs/pengujian.md` (serta bantu draf jawaban diskusi G.2 no. 4).
+5. Catat angka `avg`, `p(95)`, `http_reqs` (`/s`), `http_req_failed`, dan status `THRESHOLDS` (`✓`/`✗`) dari 4 hasil terminal di atas ke Google Sheets/Excel, buat **grafik garis `p95` vs `VU`** (**screenshot grafik**, P10 E.4), lalu kirim angka & screenshot ke **Davin / Anggota 1** (analisis detail titik lutut & G.2 no. 4 akan dibantu dirangkum oleh Davin).
 
 ---
 

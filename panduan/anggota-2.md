@@ -9,12 +9,13 @@
 | Urutan | Nama Branch | Tugas | Minimal Commit | Kapan Bisa Mulai? |
 |---|---|---|---|---|
 | 1 | `a2/keputusan` | Tulis `docs/keputusan.md` | 1 commit (1 PR) | **Langsung sekarang (0 tunggu!)** |
-| 2 | `a2/kasus-menu-uji` | `menu.blade.php`, `dasbor.blade.php`, `web/tests/kasus.sh` | 1–2 commit (1 PR) | Setelah Davin merge `davin/kasus-inti` |
-| 3 | `a2/postmortem-latihan` | Tulis `docs/postmortem-latihan-1.md` | 1 commit (1 PR) | Setelah lab OTel & latihan matikan DB |
-| 4 | `a2/keamanan` | Rangkum `docs/keamanan.md` | 1 commit (1 PR) | Setelah Kasus 10 & log scan CI tersedia |
-| 5 | `a2/jaringan` | Tulis `docs/jaringan.md` | 1 commit (1 PR) | Setelah praktik Terraform `infra/antrean/` |
+| 2 | `a2/uji-f04` | Tambah cek eksplisit kasus negatif `nama[]=x` (`F-04`) di `tests/fungsional.sh` (PR kecil P10) | 1 commit (1 PR) | Setelah Render live & Tabel 1 `docs/pengujian.md` di-merge |
+| 3 | `a2/kasus-menu-uji` | `menu.blade.php`, `dasbor.blade.php`, `web/tests/kasus.sh` | 1–2 commit (1 PR) | Setelah Davin merge `davin/kasus-inti` |
+| 4 | `a2/postmortem-latihan` | Tulis `docs/postmortem-latihan-1.md` | 1 commit (1 PR) | Setelah lab OTel & latihan matikan DB |
+| 5 | `a2/keamanan` | Rangkum `docs/keamanan.md` | 1 commit (1 PR) | Setelah Kasus 10 & log scan CI tersedia |
+| 6 | `a2/jaringan` | Tulis `docs/jaringan.md` | 1 commit (1 PR) | Setelah praktik Terraform `infra/antrean/` |
 
-*(Ditambah tugas praktik tanpa branch: Tugas 0 tes nyala, Tugas 3 uji fungsional P10 D.2–D.3, Tugas 4 lab individu OTel, Tugas 6 uji LB Nginx, Tugas 7 Terraform `infra/antrean/` — total **5 PR, minimal 5–6 commit + ikut review PR teman**).*
+*(Ditambah tugas praktik tanpa branch: Tugas 0 tes nyala, Tugas 3 uji fungsional P10 D.2–D.3, Tugas 4 lab individu OTel, Tugas 6 uji LB Nginx, Tugas 7 Terraform `infra/antrean/` — total **6 PR, minimal 6–7 commit + ikut review PR teman**).*
 
 ---
 
@@ -126,8 +127,8 @@ docker compose up -d --wait
 
 ---
 
-### Tugas 3 · Uji Fungsional `curl` & Kasus Negatif P10 *(Setelah Render Live & Tabel 1 `docs/pengujian.md` di-Merge)*
-*(Pastikan PR `a1/pengujian-awal` milik Anggota 1 sudah di-merge ke `main` sebelum memulai pengujian ini).*
+### Tugas 3 · Uji Fungsional `curl` & Kasus Negatif P10 *(Setelah Render Live & Tabel 1 `docs/pengujian.md` di-Merge — Copy-Paste Terminal)*
+*(Pastikan PR `a1/pengujian-awal` milik Anggota 1 sudah di-merge ke `main` sebelum memulai pengujian ini. Semua perintah tinggal copy-paste tanpa perlu prompt AI).*
 1. **Uji Fungsional ke URL Render (`P10 D.2`):**
    ```bash
    URL=https://<ALAMAT-RENDER-KELOMPOK>
@@ -137,10 +138,15 @@ docker compose up -d --wait
    curl -s -o /dev/null -w "%{http_code}\n" $URL/tidak-ada
    ```
    Jalankan juga `bash tests/fungsional.sh` di Codespace (termasuk `F-07` / skenario DB dimatikan sementara di compose lokal: `docker compose stop db`, cek `curl -i localhost:8080/health` → `503`, lalu `docker compose start db`). Ambil **screenshot terminal** (P10 D.2).
-2. **Uji Kasus Negatif & F-04 (`P10 D.3`):**
-   - Uji kirim input invalid / array (`nama[]=x`) ke endpoint `/api/tamu` dan `/tamu` (di starter Laravel sudah ditangani validasi `'string'` sehingga mengembalikan `422` / CSRF `419`, bukan error 500 `TypeError` seperti `index.php` polos).
-   - Ambil **screenshot terminal** & catat hasilnya secara jujur untuk Tabel 2 (jika menemukan celah validasi baru atau ingin menambah test case khusus Kasus 10, perbaiki lewat branch `fix/...` + PR!).
-   - Kirim seluruh output teks, status per test case (Tabel 2), dan screenshot ke **Anggota 1** untuk `docs/pengujian.md` (serta bantu draf jawaban diskusi G.2 no. 1 & 5).
+2. **Uji Kasus Negatif `nama[]=x` (`P10 D.3`):**
+   - Jalankan perintah berikut di terminal (ke compose lokal atau Render):
+     ```bash
+     curl -s -o /dev/null -w "%{http_code}\n" -H "Accept: application/json" -d "nama[]=x" $URL/api/tamu
+     curl -s -o /dev/null -w "%{http_code}\n" -d "nama[]=x" $URL/tamu
+     ```
+   - Di starter Laravel, validasi `'string'` + CSRF otomatis menolak (`422` pada `/api/tamu`, `419` pada `/tamu` tanpa token — bukan error `500 TypeError` seperti `index.php` polos).
+   - **PR kecil P10 (`a2/uji-f04`):** Supaya punya 1 PR ter-merge di P10, buat branch `a2/uji-f04`, tambahkan 1 baris `cek` eksplisit untuk `nama[]=x` di `tests/fungsional.sh` (setelah `F-17`), pastikan `bash tests/fungsional.sh` tetap lulus, lalu commit, push, dan buat PR ke `main`.
+   - Ambil **screenshot terminal**, lalu kirim angka kode status & screenshot ke **Davin / Anggota 1** untuk Tabel 2 `docs/pengujian.md` (tidak perlu menyusun esai G.2; cukup kirim output terminalnya saja).
 
 ---
 
