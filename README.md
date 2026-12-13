@@ -2,7 +2,7 @@
 
 **Kelompok 10** · **Kasus 10:** Portal Berita Kampus *(artikel & foto; sesekali satu berita dibaca puluhan ribu orang)* · **Basis Aplikasi:** Laravel 13 (PHP 8.4) + PostgreSQL 17 (`hannyprastya/tb-laravel`)
 
-> **URL Demo Live:** *(akan diisi setelah deploy ke Render)*  
+> **URL Demo Live:** *Belum tersedia — deploy ke Render Free tertahan verifikasi kartu kredit/debit; pengujian P10 dijalankan menggunakan Docker Compose lokal/Codespaces (`http://localhost:8080`)*  
 > **Dokumen Desain (P9):** [Kebutuhan](docs/kebutuhan.md) · [Keputusan](docs/keputusan.md) · [Arsitektur](docs/arsitektur.md) · [ADR](docs/adr/)  
 > **Panduan Kerja Tim:** Lihat [ROADMAP.md](ROADMAP.md), panduan modul kasus di [web/KASUS.md](web/KASUS.md), dan panduan per orang di folder [panduan/](panduan/davin.md):
 > [davin.md](panduan/davin.md) · [anggota-1.md](panduan/anggota-1.md) · [anggota-2.md](panduan/anggota-2.md) · [anggota-3.md](panduan/anggota-3.md) · [anggota-4.md](panduan/anggota-4.md)
