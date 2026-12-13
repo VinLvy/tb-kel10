@@ -114,6 +114,8 @@ cek F-15 true "$status" "POST /api/tamu (id $id) -> notifikasi dikirim worker"
 cek F-16 404 "$(kode "$URL/tidak-ada")" "alamat tidak ada"
 cek F-17 422 "$(kode -H 'Accept: application/json' -d 'nama=' "$URL/api/tamu")" \
   "API: nama kosong ditolak"
+cek F-17b 422 "$(kode -H 'Accept: application/json' -d 'nama[]=x' "$URL/api/tamu")" \
+  "API: input array nama[]=x ditolak"
 
 # ---- P15: database mati (stop) dan macet (pause) -> 503 ramah
 tunggu_pulih() {
