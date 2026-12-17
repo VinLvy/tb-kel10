@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 // Fitur contoh: buku tamu
 Route::get('/', [BukuTamuController::class, 'index'])->name('tamu.index');
 Route::post('/tamu', [BukuTamuController::class, 'simpan'])->name('tamu.simpan');
+Route::get('/lambat', [BukuTamuController::class, 'lambat'])->name('tamu.lambat');
 
 // Route::view (bukan closure) supaya bisa di-route:cache
 Route::view('/dashboard', 'dashboard')->middleware(['auth', 'verified'])->name('dashboard');

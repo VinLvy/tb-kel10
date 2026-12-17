@@ -40,5 +40,5 @@ groups:
         execErrState: Error
         annotations:
           summary: Error rate 5xx di atas 5% selama 30 detik
-          runbook_url: docs/runbook.md          # ganti dengan URL runbook repo kelompok
+          runbook_url: https://github.com/VinLvy/tb-kel10/blob/main/docs/runbook.md
         labels: { tim: tb, sev: "2" }
