@@ -90,4 +90,11 @@ class BukuTamuTest extends TestCase
     {
         $this->get('/tidak-ada')->assertNotFound();
     }
+
+    public function test_rute_lambat_mengembalikan_jumlah_tamu(): void
+    {
+        Tamu::factory()->create(['nama' => 'Eko']);
+
+        $this->getJson('/lambat')->assertOk()->assertJson(['tamu' => 1]);
+    }
 }

@@ -4,8 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Jobs\KirimNotifikasi;
 use App\Models\Tamu;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 /**
@@ -45,5 +48,15 @@ class BukuTamuController extends Controller
             'Terima kasih sudah mengisi buku tamu '.config('app.pemilik').'.');
 
         return redirect('/')->with('status', 'Terima kasih, '.$tamu->nama.'!');
+    }
+
+    /** GET /lambat : rute latihan P11 (query 0,3 detik + log ber-trace_id). */
+    public function lambat(): JsonResponse
+    {
+        DB::select('SELECT pg_sleep(0.3)');
+        $n = Tamu::query()->count();
+        Log::info("laporan lambat dibuat, {$n} tamu");
+
+        return response()->json(['tamu' => $n]);
     }
 }

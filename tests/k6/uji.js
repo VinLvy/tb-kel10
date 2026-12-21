@@ -8,8 +8,9 @@ const RUTE = __ENV.RUTE || "/tamu";
 export const options = {
   vus: 10, duration: "1m",
   thresholds: {
-    http_req_duration: ["p(95)<1000"],   // Tabel 1: p95 < 1 detik
-    http_req_failed: ["rate<0.01"],      // Tabel 1: error < 1%
+    http_req_duration: ["p(95)<1000"],   // Tabel 1 (docs/pengujian.md): p95 < 1 detik
+    http_req_failed: ["rate<0.01"],      // Tabel 1 (docs/pengujian.md): error < 1%
+    checks: ["rate>0.99"],               // Tabel 1 (docs/pengujian.md): check status 200 lulus
   },
 };
 export default function () {
