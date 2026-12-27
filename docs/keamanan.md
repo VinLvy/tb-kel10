@@ -36,6 +36,7 @@ Evaluasi keamanan Praktikum 12 dilakukan terhadap image aplikasi Laravel `tb-app
 | Secret (D.2–D.3) | 0 | 0 *(diizinkan `allow-rules`)* | 0 | 0 | Rendah (`T-03`) |
 | `composer audit`, Larastan, Semgrep (C) | 0 | 0 | 1 (`league/commonmark`) | 0 | Sedang (`T-04`) |
 | Checklist (A, butir gagal) | — | — | — | — | 1 butir gagal (butir `20`) |
+| Kriteria kinerja P11 belum tercapai (Tabel 7 P11) | — | — | — | — | `Availability 30 hari ≥ 99,5%` *(non-CVE; dibawa ke prioritas P13)* |
 
 ---
 
@@ -60,6 +61,7 @@ Evaluasi keamanan Praktikum 12 dilakukan terhadap image aplikasi Laravel `tb-app
 | Secret di repo | `0` | `0` (`latihan` diterima via `allow-rules`) | `0` | **Tercapai dengan catatan** | `trivy fs` (D.2–D.3) |
 | Dependensi rentan | `0` | `1` saat Lab C.1 → `0` setelah PR #37 | `0` (pasca merge) | **Tercapai** (PR #37) | `composer audit --locked` & CI |
 | Waktu perbaikan | CRITICAL `≤ 3 hari`, HIGH `≤ 14 hari` | `T-04`: `2026-12-22 → 2026-12-26` (4 hari); `T-01` digest: PR #38 `2026-12-26` | sesuai target | **Tercapai** | Advisory & riwayat PR repo |
+| Availability 30 hari *(rujukan P11 Tabel 7)* | `≥ 99,5%` | Belum diukur 30 hari *(P11 terkendala Render; kini aktif di Railway `/health` Passing)* | perlu monitor uptime | **Belum** *(masuk Tabel 11 P13)* | P11 Tabel 7 & status Railway |
 
 ---
 
@@ -77,11 +79,11 @@ Evaluasi keamanan Praktikum 12 dilakukan terhadap image aplikasi Laravel `tb-app
 
 | No | ID Temuan / P11 | Kuadran | Jenis Optimasi P13 | Rencana Perbaikan | Ukuran Sebelum (alat · angka) | Target | NIM |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `T-01` | Kerjakan dulu | `hardening` | Ukur ulang image setelah merge PR #38 (`php:8.4-apache@sha256:1811802e779f...`) dan pantau update digest via Dependabot | Trivy `0.76.0` · `63 HIGH`, `0 CRITICAL` | Penurunan signifikan CVE HIGH ber-perbaikan (`0 CRITICAL`) | `25161562074` (Davin) |
-| 2 | `P11 / E` | Kerjakan dulu | `worker/scale` | Sesuaikan `WORKERS` Apache prefork untuk mengurangi antrean di atas `50 VU` | k6 `100 VU` (`WORKERS=4`) · `p95 = 862,20 ms` | `p95` turun di bawah baseline `862 ms` pada `100 VU` | `25161562005` (Jessica) |
-| 3 | `T-04` | Kerjakan dulu | `hardening` | Verifikasi lanjutan `composer audit --locked` & aktifkan pemantauan Dependabot rutin (cooldown 7 hari) | `composer audit` awal · `1` advisory medium (`league/commonmark`) | `0` advisory pada CI & `composer audit` lokal | `25161562040` (Irene) |
-| 4 | `P11 / E` | Rencanakan | `cache` | Evaluasi tuning OPcache dan `Cache-Control` / response caching pada rute baca publik | k6 `100 VU` · `avg = 389,58 ms`, `71,13 req/s` | Throughput naik & `avg` turun pada beban `100 VU` | `25161562015` (Zulfa) |
-| 5 | `T-02` | Kalau sempat | `rightsizing biaya` | Evaluasi spesifikasi resource Railway (EU West, 1 replica) dan kesiapan desain target bucket S3 produksi | Railway 1 replica · `AWS-0089` & `AWS-0132` diterima di lab | Tetap stabil, hemat biaya, & siap migrasi produksi | `25161562070` (Ahmad) |
+| 1 | `T-01` | Kerjakan dulu | `hardening` | Ukur ulang image setelah merge PR #38 (`php:8.4-apache@sha256:1811802e779f...`) dan pantau update digest via Dependabot | Trivy `0.76.0` · `63 HIGH`, `0 CRITICAL` | Penurunan CVE HIGH ber-perbaikan (`0 CRITICAL`) | `25161562074` (Davin) |
+| 2 | `P11 B / F.2` | Kerjakan dulu | `worker/scale` | Naikkan `WORKERS` Apache prefork ke **4–8 worker** (±36–72 MB RAM, atau ±45–81 MB + induk) sesuai rekomendasi P11 F.2 no. 1 | P11 k6 `20 VU`: 1 worker `p95 = 2.330 ms` (`9,18 req/s`); 4 worker `443,22 ms` (`17,20 req/s`); P10 `100 VU` (`WORKERS=4`): `p95 = 862,20 ms` | `p95 ≤ 500 ms` @20 VU & turun di bawah `862 ms` @100 VU | `25161562005` (Jessica) |
+| 3 | `T-04` | Kerjakan dulu | `hardening` | Verifikasi lanjutan `composer audit --locked` & pemantauan Dependabot rutin (cooldown 7 hari) | `composer audit` awal · `1` advisory medium (`league/commonmark`) | `0` advisory pada CI & `composer audit` lokal | `25161562040` (Irene) |
+| 4 | `P11 Tabel 7` | Kerjakan dulu | `load balancer` | Aktifkan monitor uptime eksternal (mis. UptimeRobot) pada `/health` Railway untuk mengejar target `Availability 30 hari ≥ 99,5%` & siapkan kesiapan skala/replica | P11 Tabel 7 · `Availability 30 hari`: Belum diuji (kendala kartu Render) | `Availability ≥ 99,5%` terukur pada Railway `/health` | `25161562015` (Zulfa) |
+| 5 | `T-02` & `P11` | Kalau sempat | `rightsizing biaya` | Evaluasi tuning OPcache/RAM Railway (EU West, 1 replica) untuk `4–8 worker` (±45–81 MB) & kesiapan desain bucket S3 produksi | Railway 1 replica · `AWS-0089` & `AWS-0132` diterima di lab Floci | Stabil, hemat biaya, & siap migrasi produksi | `25161562070` (Ahmad) |
 
 ---
 
