@@ -289,8 +289,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-06T14:11:38+00:00",
-            "published-time": "2026-09-06T14:15:00+00:00"
+            "time": "2026-09-06T14:11:38+00:00"
         },
         {
             "name": "composer/semver",
@@ -442,8 +441,7 @@
                 "issues": "https://github.com/dflydev/dflydev-dot-access-data/issues",
                 "source": "https://github.com/dflydev/dflydev-dot-access-data/tree/v3.0.3"
             },
-            "time": "2024-07-08T12:26:09+00:00",
-            "published-time": "2024-07-08T12:27:13+00:00"
+            "time": "2024-07-08T12:26:09+00:00"
         },
         {
             "name": "doctrine/inflector",
@@ -814,16 +812,16 @@
         },
         {
             "name": "google/protobuf",
-            "version": "v5.37.0",
+            "version": "v5.37.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/protocolbuffers/protobuf-php.git",
-                "reference": "c90b1e95d97591073661bdd7f0562fdc255a7ceb"
+                "reference": "6f62922d4227b0f6628e803c6c92fa852a46f0d9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/protocolbuffers/protobuf-php/zipball/c90b1e95d97591073661bdd7f0562fdc255a7ceb",
-                "reference": "c90b1e95d97591073661bdd7f0562fdc255a7ceb",
+                "url": "https://api.github.com/repos/protocolbuffers/protobuf-php/zipball/6f62922d4227b0f6628e803c6c92fa852a46f0d9",
+                "reference": "6f62922d4227b0f6628e803c6c92fa852a46f0d9",
                 "shasum": ""
             },
             "require": {
@@ -852,9 +850,9 @@
                 "proto"
             ],
             "support": {
-                "source": "https://github.com/protocolbuffers/protobuf-php/tree/v5.37.0"
+                "source": "https://github.com/protocolbuffers/protobuf-php/tree/v5.37.1"
             },
-            "time": "2026-12-09T15:19:27+00:00"
+            "time": "2026-12-18T18:07:40+00:00"
         },
         {
             "name": "graham-campbell/result-type",
@@ -1857,8 +1855,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-25T14:33:09+00:00",
-            "published-time": "2026-12-25T14:39:09+00:00"
+            "time": "2026-12-25T14:33:09+00:00"
         },
         {
             "name": "league/config",
@@ -1940,8 +1937,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2022-12-11T20:36:23+00:00",
-            "published-time": "2022-12-11T20:36:45+00:00"
+            "time": "2022-12-11T20:36:23+00:00"
         },
         {
             "name": "league/flysystem",
@@ -2635,8 +2631,7 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-12-26T11:48:04+00:00",
-            "published-time": "2026-12-26T11:58:22+00:00"
+            "time": "2026-12-26T11:48:04+00:00"
         },
         {
             "name": "nette/schema",
@@ -2703,8 +2698,7 @@
                 "issues": "https://github.com/nette/schema/issues",
                 "source": "https://github.com/nette/schema/tree/v1.4.0"
             },
-            "time": "2026-10-22T02:12:50+00:00",
-            "published-time": "2026-10-22T02:14:45+00:00"
+            "time": "2026-10-22T02:12:50+00:00"
         },
         {
             "name": "nette/utils",
@@ -2795,8 +2789,7 @@
                 "issues": "https://github.com/nette/utils/issues",
                 "source": "https://github.com/nette/utils/tree/v4.1.6"
             },
-            "time": "2026-10-20T17:07:56+00:00",
-            "published-time": "2026-10-20T17:48:30+00:00"
+            "time": "2026-10-20T17:07:56+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -3010,16 +3003,16 @@
         },
         {
             "name": "open-telemetry/api",
-            "version": "1.13.0",
+            "version": "1.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/api.git",
-                "reference": "2dace793114f43ce879c15cbbd34411add11272d"
+                "reference": "e42f595438fee20ab1a8db97982d399093a5bd21"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/api/zipball/2dace793114f43ce879c15cbbd34411add11272d",
-                "reference": "2dace793114f43ce879c15cbbd34411add11272d",
+                "url": "https://api.github.com/repos/opentelemetry-php/api/zipball/e42f595438fee20ab1a8db97982d399093a5bd21",
+                "reference": "e42f595438fee20ab1a8db97982d399093a5bd21",
                 "shasum": ""
             },
             "require": {
@@ -3046,7 +3039,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "1.13.x-dev"
+                    "dev-main": "1.14.x-dev"
                 }
             },
             "autoload": {
@@ -3083,7 +3076,7 @@
                 "issues": "https://github.com/open-telemetry/opentelemetry-php/issues",
                 "source": "https://github.com/open-telemetry/opentelemetry-php"
             },
-            "time": "2026-11-26T01:07:02+00:00"
+            "time": "2026-12-17T22:27:21+00:00"
         },
         {
             "name": "open-telemetry/context",
@@ -3145,35 +3138,54 @@
         },
         {
             "name": "open-telemetry/exporter-otlp",
-            "version": "1.7.0",
+            "version": "1.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/exporter-otlp.git",
-                "reference": "922901d9c349a55343a1156922ca545915b44b54"
+                "reference": "4055bbf3ec72f7a3ddc19cda50a8b66719c3933c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/exporter-otlp/zipball/922901d9c349a55343a1156922ca545915b44b54",
-                "reference": "922901d9c349a55343a1156922ca545915b44b54",
+                "url": "https://api.github.com/repos/opentelemetry-php/exporter-otlp/zipball/4055bbf3ec72f7a3ddc19cda50a8b66719c3933c",
+                "reference": "4055bbf3ec72f7a3ddc19cda50a8b66719c3933c",
                 "shasum": ""
             },
             "require": {
                 "open-telemetry/api": "^1.11",
                 "open-telemetry/gen-otlp-protobuf": "^1.11.1",
-                "open-telemetry/sdk": "^1.19",
+                "open-telemetry/sdk": "^1.20",
                 "php": "^8.2",
                 "php-http/discovery": "^1.14",
                 "tbachert/spi": "^1.0.5"
             },
+            "conflict": {
+                "open-telemetry/sdk-configuration": "<0.13"
+            },
+            "suggest": {
+                "open-telemetry/sdk-configuration": "To configure the OTLP exporters from a declarative configuration file"
+            },
             "type": "library",
             "extra": {
+                "spi": {
+                    "OpenTelemetry\\API\\Configuration\\Config\\ComponentProvider": [
+                        "OpenTelemetry\\Contrib\\Otlp\\Config\\LogRecordExporterOtlpFile",
+                        "OpenTelemetry\\Contrib\\Otlp\\Config\\LogRecordExporterOtlpGrpc",
+                        "OpenTelemetry\\Contrib\\Otlp\\Config\\LogRecordExporterOtlpHttp",
+                        "OpenTelemetry\\Contrib\\Otlp\\Config\\MetricExporterOtlpFile",
+                        "OpenTelemetry\\Contrib\\Otlp\\Config\\MetricExporterOtlpGrpc",
+                        "OpenTelemetry\\Contrib\\Otlp\\Config\\MetricExporterOtlpHttp",
+                        "OpenTelemetry\\Contrib\\Otlp\\Config\\SpanExporterOtlpFile",
+                        "OpenTelemetry\\Contrib\\Otlp\\Config\\SpanExporterOtlpGrpc",
+                        "OpenTelemetry\\Contrib\\Otlp\\Config\\SpanExporterOtlpHttp"
+                    ]
+                },
                 "spi-config": {
                     "autoload-files": [
                         "_register.php"
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "1.7.x-dev"
+                    "dev-main": "1.8.x-dev"
                 }
             },
             "autoload": {
@@ -3211,20 +3223,20 @@
                 "issues": "https://github.com/open-telemetry/opentelemetry-php/issues",
                 "source": "https://github.com/open-telemetry/opentelemetry-php"
             },
-            "time": "2026-12-04T01:41:45+00:00"
+            "time": "2026-12-17T22:27:21+00:00"
         },
         {
             "name": "open-telemetry/gen-otlp-protobuf",
-            "version": "1.11.1",
+            "version": "1.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/gen-otlp-protobuf.git",
-                "reference": "2576debe70233e4f45380e255d3d0b1a82679ca9"
+                "reference": "3b6227d9fe4ed4bcc387e861536c7378a71384e8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/gen-otlp-protobuf/zipball/2576debe70233e4f45380e255d3d0b1a82679ca9",
-                "reference": "2576debe70233e4f45380e255d3d0b1a82679ca9",
+                "url": "https://api.github.com/repos/opentelemetry-php/gen-otlp-protobuf/zipball/3b6227d9fe4ed4bcc387e861536c7378a71384e8",
+                "reference": "3b6227d9fe4ed4bcc387e861536c7378a71384e8",
                 "shasum": ""
             },
             "require": {
@@ -3277,7 +3289,7 @@
                 "issues": "https://github.com/open-telemetry/opentelemetry-php/issues",
                 "source": "https://github.com/open-telemetry/opentelemetry-php"
             },
-            "time": "2026-11-05T11:54:49+00:00"
+            "time": "2026-12-17T22:27:21+00:00"
         },
         {
             "name": "open-telemetry/opentelemetry-auto-laravel",
@@ -3362,22 +3374,22 @@
         },
         {
             "name": "open-telemetry/sdk",
-            "version": "1.19.0",
+            "version": "1.21.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/sdk.git",
-                "reference": "39370f4fd2a5e567bd1742923bfeb408b29b0bc5"
+                "reference": "7917b9a3a9f378b24599ee8d7a5288c623f278bb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/sdk/zipball/39370f4fd2a5e567bd1742923bfeb408b29b0bc5",
-                "reference": "39370f4fd2a5e567bd1742923bfeb408b29b0bc5",
+                "url": "https://api.github.com/repos/opentelemetry-php/sdk/zipball/7917b9a3a9f378b24599ee8d7a5288c623f278bb",
+                "reference": "7917b9a3a9f378b24599ee8d7a5288c623f278bb",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "nyholm/psr7-server": "^1.1",
-                "open-telemetry/api": "^1.11",
+                "open-telemetry/api": "^1.14",
                 "open-telemetry/context": "^1.4",
                 "open-telemetry/sem-conv": "^1.45.0",
                 "php": "^8.2",
@@ -3419,7 +3431,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "1.19.x-dev"
+                    "dev-main": "1.21.x-dev"
                 }
             },
             "autoload": {
@@ -3459,20 +3471,20 @@
                 "issues": "https://github.com/open-telemetry/opentelemetry-php/issues",
                 "source": "https://github.com/open-telemetry/opentelemetry-php"
             },
-            "time": "2026-12-04T01:41:45+00:00"
+            "time": "2026-12-20T10:24:49+00:00"
         },
         {
             "name": "open-telemetry/sem-conv",
-            "version": "1.45.1",
+            "version": "1.46.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/sem-conv.git",
-                "reference": "3d11ab7259c04b3622be7b3d17b15f6ce8f8956d"
+                "reference": "c0df07744b8c1f90bc25eb5b4b75515d0c3c07d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/sem-conv/zipball/3d11ab7259c04b3622be7b3d17b15f6ce8f8956d",
-                "reference": "3d11ab7259c04b3622be7b3d17b15f6ce8f8956d",
+                "url": "https://api.github.com/repos/opentelemetry-php/sem-conv/zipball/c0df07744b8c1f90bc25eb5b4b75515d0c3c07d0",
+                "reference": "c0df07744b8c1f90bc25eb5b4b75515d0c3c07d0",
                 "shasum": ""
             },
             "require": {
@@ -3516,24 +3528,24 @@
                 "issues": "https://github.com/open-telemetry/opentelemetry-php/issues",
                 "source": "https://github.com/open-telemetry/opentelemetry-php"
             },
-            "time": "2026-11-26T01:07:02+00:00"
+            "time": "2026-12-17T22:27:21+00:00"
         },
         {
             "name": "php-http/discovery",
-            "version": "1.21.0",
+            "version": "1.22.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/discovery.git",
-                "reference": "ada129ac8a187eadcd9ebaaa48ff6f989bd179f6"
+                "reference": "8fdd81fe05de32d28b33391771124a6080f6b8ce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/discovery/zipball/ada129ac8a187eadcd9ebaaa48ff6f989bd179f6",
-                "reference": "ada129ac8a187eadcd9ebaaa48ff6f989bd179f6",
+                "url": "https://api.github.com/repos/php-http/discovery/zipball/8fdd81fe05de32d28b33391771124a6080f6b8ce",
+                "reference": "8fdd81fe05de32d28b33391771124a6080f6b8ce",
                 "shasum": ""
             },
             "require": {
-                "composer-plugin-api": "^1.0|^2.0",
+                "composer-plugin-api": "^1.0 || ^2.2",
                 "php": "^7.1 || ^8.0"
             },
             "conflict": {
@@ -3548,11 +3560,9 @@
                 "psr/http-message-implementation": "*"
             },
             "require-dev": {
-                "composer/composer": "^1.0.2|^2.0",
+                "composer/composer": "^2.2.27",
                 "php-http/httplug": "^1.0 || ^2.0",
                 "php-http/message-factory": "^1.0",
-                "phpspec/phpspec": "^5.1 || ^6.1 || ^7.3 || ^8.0",
-                "sebastian/comparator": "^3.0.5 || ^4.0.8",
                 "symfony/phpunit-bridge": "^6.4.4 || ^7.0.1 || ^8.0"
             },
             "type": "composer-plugin",
@@ -3592,9 +3602,9 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/discovery/issues",
-                "source": "https://github.com/php-http/discovery/tree/1.21.0"
+                "source": "https://github.com/php-http/discovery/tree/1.22.0"
             },
-            "time": "2026-11-29T13:21:59+00:00"
+            "time": "2026-12-22T15:19:57+00:00"
         },
         {
             "name": "phpoption/phpoption",
@@ -3717,8 +3727,7 @@
                 "issues": "https://github.com/php-fig/clock/issues",
                 "source": "https://github.com/php-fig/clock/tree/1.0.0"
             },
-            "time": "2022-11-25T14:36:26+00:00",
-            "published-time": "2022-11-25T14:59:22+00:00"
+            "time": "2022-11-25T14:36:26+00:00"
         },
         {
             "name": "psr/container",
@@ -3821,8 +3830,7 @@
                 "issues": "https://github.com/php-fig/event-dispatcher/issues",
                 "source": "https://github.com/php-fig/event-dispatcher/tree/1.0.0"
             },
-            "time": "2019-01-08T18:20:26+00:00",
-            "published-time": "2019-03-25T15:31:44+00:00"
+            "time": "2019-01-08T18:20:26+00:00"
         },
         {
             "name": "psr/http-client",
@@ -4392,8 +4400,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-12T14:32:11+00:00",
-            "published-time": "2026-11-28T12:13:22+00:00"
+            "time": "2026-10-12T14:32:11+00:00"
         },
         {
             "name": "symfony/console",
@@ -4633,8 +4640,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00",
-            "published-time": "2026-11-04T11:25:34+00:00"
+            "time": "2026-09-16T14:15:10+00:00"
         },
         {
             "name": "symfony/error-handler",
@@ -5920,8 +5926,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:41+00:00",
-            "published-time": "2026-12-05T15:40:28+00:00"
+            "time": "2026-12-05T12:29:41+00:00"
         },
         {
             "name": "symfony/polyfill-php80",
@@ -6005,8 +6010,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T15:50:05+00:00",
-            "published-time": "2026-09-30T10:23:35+00:00"
+            "time": "2026-09-25T15:50:05+00:00"
         },
         {
             "name": "symfony/polyfill-php82",
@@ -6409,8 +6413,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-07T13:08:13+00:00",
-            "published-time": "2026-08-24T11:45:15+00:00"
+            "time": "2026-08-07T13:08:13+00:00"
         },
         {
             "name": "symfony/process",
@@ -6848,8 +6851,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T16:58:10+00:00",
-            "published-time": "2026-12-16T08:38:18+00:00"
+            "time": "2026-12-15T16:58:10+00:00"
         },
         {
             "name": "symfony/translation-contracts",
@@ -6931,8 +6933,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-03T08:17:19+00:00",
-            "published-time": "2026-11-04T11:25:31+00:00"
+            "time": "2026-10-03T08:17:19+00:00"
         },
         {
             "name": "symfony/uid",
@@ -7108,34 +7109,34 @@
         },
         {
             "name": "tbachert/spi",
-            "version": "v1.0.5",
+            "version": "v1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Nevay/spi.git",
-                "reference": "e7078767866d0a9e0f91d3f9d42a832df5e39002"
+                "reference": "060db6cbc0be26e11d617614c6647bc3c26fb3eb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Nevay/spi/zipball/e7078767866d0a9e0f91d3f9d42a832df5e39002",
-                "reference": "e7078767866d0a9e0f91d3f9d42a832df5e39002",
+                "url": "https://api.github.com/repos/Nevay/spi/zipball/060db6cbc0be26e11d617614c6647bc3c26fb3eb",
+                "reference": "060db6cbc0be26e11d617614c6647bc3c26fb3eb",
                 "shasum": ""
             },
             "require": {
                 "composer-plugin-api": "^2.0",
                 "composer/semver": "^1.0 || ^2.0 || ^3.0",
-                "php": "^8.1"
+                "php": "^8.2"
             },
             "require-dev": {
                 "composer/composer": "^2.0",
-                "infection/infection": "^0.27.9",
-                "phpunit/phpunit": "^10.5",
-                "psalm/phar": "^5.18"
+                "infection/infection": "^0.31",
+                "phpunit/phpunit": "^11.5",
+                "psalm/phar": "^7.0"
             },
             "type": "composer-plugin",
             "extra": {
                 "class": "Nevay\\SPI\\Composer\\Plugin",
                 "branch-alias": {
-                    "dev-main": "1.0.x-dev"
+                    "dev-main": "1.1.x-dev"
                 },
                 "plugin-optional": true
             },
@@ -7154,9 +7155,9 @@
             ],
             "support": {
                 "issues": "https://github.com/Nevay/spi/issues",
-                "source": "https://github.com/Nevay/spi/tree/v1.0.5"
+                "source": "https://github.com/Nevay/spi/tree/v1.1.0"
             },
-            "time": "2025-06-29T15:42:06+00:00"
+            "time": "2026-12-21T17:56:46+00:00"
         },
         {
             "name": "tijsverkoyen/css-to-inline-styles",
@@ -7987,16 +7988,16 @@
         },
         {
             "name": "nunomaduro/collision",
-            "version": "v8.9.6",
+            "version": "v8.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nunomaduro/collision.git",
-                "reference": "68806f9257968f23775bee62970cb90925b79d51"
+                "reference": "53f370ed010d1f6f3efabbc7b071ad4d66815e36"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nunomaduro/collision/zipball/68806f9257968f23775bee62970cb90925b79d51",
-                "reference": "68806f9257968f23775bee62970cb90925b79d51",
+                "url": "https://api.github.com/repos/nunomaduro/collision/zipball/53f370ed010d1f6f3efabbc7b071ad4d66815e36",
+                "reference": "53f370ed010d1f6f3efabbc7b071ad4d66815e36",
                 "shasum": ""
             },
             "require": {
@@ -8079,7 +8080,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-10T17:06:52+00:00"
+            "time": "2026-12-18T18:38:12+00:00"
         },
         {
             "name": "phar-io/manifest",
@@ -9757,5 +9758,5 @@
     "platform-overrides": {
         "php": "8.4.1"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
