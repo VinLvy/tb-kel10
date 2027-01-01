@@ -1,15 +1,11 @@
 @if (($gaya ?? 'desktop') === 'ponsel')
-    <x-responsive-nav-link :href="route('kasus.berita.kelola')" :active="request()->routeIs('kasus.berita.kelola', 'kasus.berita.edit')">
+    <a href="{{ route('kasus.berita.kelola') }}"
+       class="block px-3 py-2 rounded-lg font-medium {{ request()->routeIs('kasus.berita.kelola', 'kasus.berita.edit') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-50' }}">
         Redaksi Berita
-    </x-responsive-nav-link>
-    <x-responsive-nav-link :href="route('kasus.berita.daftar')" :active="request()->routeIs('kasus.berita.daftar', 'kasus.berita.detail')">
-        Portal Berita
-    </x-responsive-nav-link>
+    </a>
 @else
-    <x-nav-link :href="route('kasus.berita.kelola')" :active="request()->routeIs('kasus.berita.kelola', 'kasus.berita.edit')">
-        Redaksi Berita
-    </x-nav-link>
-    <x-nav-link :href="route('kasus.berita.daftar')" :active="request()->routeIs('kasus.berita.daftar', 'kasus.berita.detail')">
-        Portal Berita
-    </x-nav-link>
+    <a href="{{ route('kasus.berita.kelola') }}"
+       class="px-3 py-2 rounded-lg font-medium transition {{ request()->routeIs('kasus.berita.kelola', 'kasus.berita.edit') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+        Redaksi
+    </a>
 @endif
