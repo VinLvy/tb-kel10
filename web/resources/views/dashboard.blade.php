@@ -3,7 +3,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h2 class="font-bold text-xl text-slate-900 leading-tight">
-                    Dasbor Redaksi &amp; Operasional
+                    Dashboard
                 </h2>
                 <p class="mt-1 text-sm text-slate-500">{{ config('app.pemilik') }}</p>
             </div>
@@ -39,20 +39,20 @@
                 <div class="grid gap-4 sm:grid-cols-2">
                     <a href="{{ route('berkas.index') }}" class="group block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-indigo-400 hover:shadow transition">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">S3</span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Object Storage</span>
                             <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 border border-indigo-200">Wajib Login</span>
                         </div>
-                        <h3 class="mt-4 text-base font-semibold text-slate-900 group-hover:text-indigo-700">Manajemen Berkas (Object Storage)</h3>
+                        <h3 class="mt-3 text-base font-semibold text-slate-900 group-hover:text-indigo-700">Manajemen Berkas (S3)</h3>
                         <p class="mt-1 text-sm text-slate-600">Unggah gambar/PDF privat ke S3 dengan tautan unduh bertanda tangan (kedaluwarsa 5 menit).</p>
                         <span class="mt-4 inline-block text-sm font-medium text-indigo-600">Kelola Berkas &rarr;</span>
                     </a>
 
                     <a href="{{ route('tamu.index') }}" class="group block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-emerald-400 hover:shadow transition">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">BT</span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Starter Cloud</span>
                             <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200">Akses Publik</span>
                         </div>
-                        <h3 class="mt-4 text-base font-semibold text-slate-900 group-hover:text-emerald-700">Buku Tamu &amp; Antrean Worker</h3>
+                        <h3 class="mt-3 text-base font-semibold text-slate-900 group-hover:text-emerald-700">Buku Tamu &amp; Antrean Worker</h3>
                         <p class="mt-1 text-sm text-slate-600">Halaman buku tamu publik dan penguji job antrean asinkron (<code class="font-mono text-xs">KirimNotifikasi</code>).</p>
                         <span class="mt-4 inline-block text-sm font-medium text-emerald-700">Buka Buku Tamu &rarr;</span>
                     </a>

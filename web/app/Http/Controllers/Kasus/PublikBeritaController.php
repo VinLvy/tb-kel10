@@ -101,6 +101,16 @@ class PublikBeritaController extends Controller
         ]);
     }
 
+    public function statusSesi(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        return response()->json([
+            'masuk' => $user !== null,
+            'nama' => $user?->name,
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
     public function apiDetail(Berita $berita): JsonResponse
     {
         abort_unless($berita->status === 'terbit', 404);

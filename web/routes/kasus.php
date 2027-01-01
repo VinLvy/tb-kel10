@@ -4,6 +4,10 @@ use App\Http\Controllers\Kasus\BeritaController;
 use App\Http\Controllers\Kasus\PublikBeritaController;
 use Illuminate\Support\Facades\Route;
 
+// Status sesi ringan untuk menyelaraskan tampilan navbar pada halaman publik ber-cache
+Route::middleware('web')->get('/berita/status-sesi', [PublikBeritaController::class, 'statusSesi'])
+    ->name('kasus.sesi.status');
+
 // Halaman redaksi ber-login (sesi + CSRF, tidak pernah di-cache)
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/berita/kelola', [BeritaController::class, 'kelola'])

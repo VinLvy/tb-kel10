@@ -1,19 +1,13 @@
 <header x-data="{ open: false }" class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex h-16 items-center justify-between gap-4">
-            {{-- Brand + Navigasi Utama Seragam --}}
+            {{-- Brand + Navigasi Utama Seragam (Tanpa Gembok — Sudah Login) --}}
             <div class="flex items-center gap-6 min-w-0">
-                <a href="{{ route('kasus.berita.daftar') }}" class="flex items-center gap-2.5 shrink-0 group">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold text-sm shadow-sm group-hover:bg-indigo-700 transition">
-                        PB
-                    </span>
-                    <div class="leading-tight">
-                        <span class="block text-sm font-bold text-slate-900">Portal Berita Kampus</span>
-                        <span class="block text-[11px] text-slate-500 truncate max-w-[180px]">{{ config('app.pemilik') }}</span>
-                    </div>
+                <a href="{{ route('kasus.berita.daftar') }}" class="shrink-0 leading-tight group">
+                    <span class="block text-base font-bold tracking-tight text-slate-900 group-hover:text-indigo-700 transition">Portal Berita Kampus</span>
+                    <span class="block text-[11px] text-slate-500 truncate max-w-[220px]">{{ config('app.pemilik') }}</span>
                 </a>
 
-                {{-- Urutan link identik dengan halaman publik --}}
                 <nav class="hidden md:flex items-center gap-1 text-sm">
                     <a href="{{ route('kasus.berita.daftar') }}"
                        class="px-3 py-2 rounded-lg font-medium transition {{ request()->routeIs('kasus.berita.daftar', 'kasus.berita.detail') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
@@ -31,7 +25,7 @@
                     </a>
                     <a href="{{ route('dashboard') }}"
                        class="px-3 py-2 rounded-lg font-medium transition {{ request()->routeIs('dashboard') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
-                        Dasbor
+                        Dashboard
                     </a>
                 </nav>
             </div>
@@ -86,20 +80,20 @@
         <div class="px-4 pt-3 pb-2 space-y-1 text-sm">
             <a href="{{ route('kasus.berita.daftar') }}"
                class="block px-3 py-2 rounded-lg font-medium {{ request()->routeIs('kasus.berita.daftar', 'kasus.berita.detail') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-50' }}">
-                Portal Berita (Publik)
+                Portal Berita
             </a>
             <a href="{{ route('tamu.index') }}"
                class="block px-3 py-2 rounded-lg font-medium {{ request()->routeIs('tamu.*') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-50' }}">
-                Buku Tamu (Publik)
+                Buku Tamu
             </a>
             @includeIf('kasus.menu', ['gaya' => 'ponsel'])
             <a href="{{ route('berkas.index') }}"
                class="block px-3 py-2 rounded-lg font-medium {{ request()->routeIs('berkas.*') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-50' }}">
-                Berkas S3
+                Berkas
             </a>
             <a href="{{ route('dashboard') }}"
                class="block px-3 py-2 rounded-lg font-medium {{ request()->routeIs('dashboard') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-50' }}">
-                Dasbor
+                Dashboard
             </a>
         </div>
 
