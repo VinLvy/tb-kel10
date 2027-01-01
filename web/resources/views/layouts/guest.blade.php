@@ -12,14 +12,9 @@
     <body class="font-sans text-slate-900 antialiased bg-slate-50 min-h-screen flex flex-col">
         <header class="bg-white border-b border-slate-200">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <a href="{{ route('kasus.berita.daftar') }}" class="flex items-center gap-2.5">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold text-sm">
-                        PB
-                    </span>
-                    <div class="leading-tight">
-                        <span class="block text-sm font-bold text-slate-900">Portal Berita Kampus</span>
-                        <span class="block text-[11px] text-slate-500">{{ config('app.pemilik') }}</span>
-                    </div>
+                <a href="{{ route('kasus.berita.daftar') }}" class="leading-tight group">
+                    <span class="block text-base font-bold tracking-tight text-slate-900 group-hover:text-indigo-700 transition">Portal Berita Kampus</span>
+                    <span class="block text-[11px] text-slate-500">{{ config('app.pemilik') }}</span>
                 </a>
                 <a href="{{ route('kasus.berita.daftar') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-800">
                     &larr; Kembali ke Portal Berita

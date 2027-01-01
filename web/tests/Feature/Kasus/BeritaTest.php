@@ -184,4 +184,17 @@ class BeritaTest extends TestCase
             'status' => 'asing',
         ])->assertStatus(422)->assertJsonValidationErrors(['judul', 'kategori', 'ringkasan', 'isi', 'status']);
     }
+
+    public function test_status_sesi_membedakan_tamu_dan_pengguna_masuk(): void
+    {
+        $this->getJson('/berita/status-sesi')
+            ->assertOk()
+            ->assertJson(['masuk' => false, 'nama' => null]);
+
+        $user = User::factory()->create(['name' => 'Redaksi Uji']);
+
+        $this->actingAs($user)->getJson('/berita/status-sesi')
+            ->assertOk()
+            ->assertJson(['masuk' => true, 'nama' => 'Redaksi Uji']);
+    }
 }
