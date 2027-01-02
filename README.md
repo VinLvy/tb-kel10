@@ -2,10 +2,9 @@
 
 **Kelompok 10** · **Kasus 10:** Portal Berita Kampus *(artikel & foto; sesekali satu berita dibaca puluhan ribu orang)* · **Basis Aplikasi:** Laravel 13 (PHP 8.4) + PostgreSQL 17 (`hannyprastya/tb-laravel`)
 
-> **URL Demo Live:** *Belum tersedia — deploy ke Render Free tertahan verifikasi kartu kredit/debit; pengujian P10 dijalankan menggunakan Docker Compose lokal/Codespaces (`http://localhost:8080`)*  
-> **Dokumen Desain (P9):** [Kebutuhan](docs/kebutuhan.md) · [Keputusan](docs/keputusan.md) · [Arsitektur](docs/arsitektur.md) · [ADR](docs/adr/)  
-> **Panduan Kerja Tim:** Lihat [ROADMAP.md](ROADMAP.md), panduan modul kasus di [web/KASUS.md](web/KASUS.md), dan panduan per orang di folder [panduan/](panduan/davin.md):
-> [davin.md](panduan/davin.md) · [anggota-1.md](panduan/anggota-1.md) · [anggota-2.md](panduan/anggota-2.md) · [anggota-3.md](panduan/anggota-3.md) · [anggota-4.md](panduan/anggota-4.md)
+> **URL Demo Live:** [https://tb-kel10-production.up.railway.app](https://tb-kel10-production.up.railway.app) *(Railway EU West, HTTPS, healthcheck `/health` Passing — lihat [ADR 0004](docs/adr/0004-migrasi-compute-railway.md))*  
+> **Dokumentasi Proyek (`docs/`):** [Kebutuhan](docs/kebutuhan.md) · [Keputusan](docs/keputusan.md) · [Arsitektur](docs/arsitektur.md) · [ADR 0001–0004](docs/adr/) · [Pengujian](docs/pengujian.md) · [Runbook](docs/runbook.md) · [Postmortem](docs/postmortem.md) · [Keamanan](docs/keamanan.md) · [Optimasi](docs/optimasi.md)  
+> **Panduan Modul Kasus:** [web/KASUS.md](web/KASUS.md) · **Infrastruktur IaC:** [infra/README.md](infra/README.md)
 
 ---
 
@@ -22,7 +21,7 @@ Buku tamu dasar mengacu pada repo [cc-25161562074-app](https://github.com/VinLvy
 | **Davin** | Davin Putra Fibrian | 25161562074 | `@VinLvy` | Lead Architect, Core Kasus 10, Deploy Cloud, Hardening, K8s, SQS, TF Neon |
 | **Anggota 1** | Ahmad Elifia Ashari | 25161562070 | `@ahmadelifia45-max` | Kebutuhan, Publik/API Kasus, Uptime & Pengujian, TF `storage-file`, Postmortem |
 | **Anggota 2** | Irene Patrisia Putri A.P | 25161562040 | `@irenepatrisiastudent-web` | Keputusan Cloud, Menu/Dasbor & `kasus.sh`, Keamanan, LB Nginx, TF `antrean`, Jaringan |
-| **Anggota 3** | Zulfa Ulin Nuha | 25161562015 | `@ulin-26` | Arsitektur C4, Uji PHPUnit, Runbook, Cache & Optimasi, TF `db-dev` |
+| **Anggota 3** | Zulfa Ulin Nuha | 25161562015 | `@zulfaulin-nuha` | Arsitektur C4, Uji `k6` & PHPUnit, Runbook, Diagram Final UAS |
 | **Anggota 4** | Jessica Mutiara Indah Sari Kasea | 25161562005 | `@jessicamutiarakasea-ubhi` | 3 ADR Awal, Seeder & `README.md`, Biaya, TF `storage-backup`, Komponen, Laporan & Slide |
 
 ---
@@ -41,16 +40,15 @@ Starter ini menjaga kontrak aplikasi untuk cloud & pengujian: HTTP di port `$POR
 | Tugas terjadwal `rekap:harian`, service `scheduler` | `web/routes/console.php` | Fase 6 |
 | Unggah gambar/PDF ke disk `s3` (Floci di lab, Supabase Storage/S3 di produksi), tautan bertanda tangan 5 menit | `web/app/Http/Controllers/BerkasController.php` | Fase 2 & 6 |
 | Halaman ramah `503` + `Retry-After: 60` saat DB mati | `web/bootstrap/app.php` | Fase 7 |
-| Slot modul kasus kelompok | `web/routes/kasus.php`, `web/app/*/Kasus/`, `web/resources/views/kasus/` | Fase 2 |
+| Modul Kasus 10 — Portal Berita Kampus (`/berita`, `/berita/{slug}`, `/berita/{id}/foto`, `/berita/kelola`, `/api/berita`) | `web/routes/kasus.php`, `web/app/*/Kasus/`, `web/resources/views/kasus/` | Kasus 10 |
 
 ## Peta Folder
 
 ```text
 tb-kel10/
-├── README.md  ROADMAP.md  docker-compose.yml       # compose di akar
+├── README.md  docker-compose.yml                   # compose di akar
 ├── .gitignore  trivy-secret.yaml  .trivyignore.yaml
 ├── .github/        workflows/ci.yml  dependabot.yml
-├── panduan/        anggota-1.md … anggota-4.md  davin.md
 ├── web/            aplikasi Laravel (konteks build Docker)
 │   ├── Dockerfile  Dockerfile.otel  .dockerignore  docker/
 │   ├── app/  bootstrap/  config/  database/  lang/  public/  resources/  routes/  tests/
@@ -58,10 +56,10 @@ tb-kel10/
 ├── deploy/
 │   ├── compose/    otel.yml  lb.yml  nginx.conf  workers.yml  apache-proses.conf
 │   └── k8s/        00-rahasia.yaml … 50-hpa.yaml    # kind + HPA (namespace nim-25161562074)
-├── infra/          Terraform per komponen: storage-file/  antrean/  (ditambah per anggota)
+├── infra/          Terraform per komponen: storage-file/  antrean/
 ├── observability/  alert + dasbor SLO Grafana sebagai kode
 ├── tests/          fungsional.sh  pantau.sh  k6/
-└── docs/           dokumen kelompok (disusun paralel per pemilik file)
+└── docs/           dokumen desain, uji, keamanan, optimasi, runbook, postmortem & ADR
 ```
 
 ---
@@ -126,10 +124,10 @@ docker compose down
 
 ## CI/CD, Deploy & Keamanan
 - **Pipeline CI (`.github/workflows/ci.yml`):** Menjalankan `composer audit`, `npm audit`, Semgrep `p/default`, `trivy config`, `trivy fs --scanners secret`, Larastan level 5, `php artisan test`, build image, `tests/fungsional.sh`, scan image Trivy, push ke GHCR (saat merge ke `main`), dan deploy ke Render (bila `RENDER_ENABLED=true`).
-- **Deploy Produksi:** Render (Web Service, `JALANKAN_WORKER=1`, `MIGRASI_SAAT_START=1`, Health Check `/health`), Neon (PostgreSQL 17 pooled `?sslmode=require`), dan Supabase Storage (bucket privat S3-compatible).
+- **Deploy Produksi:** Railway (`https://tb-kel10-production.up.railway.app`, EU West, `JALANKAN_WORKER=1`, `MIGRASI_SAAT_START=1`, Health Check `/health` — lihat [ADR 0004](docs/adr/0004-migrasi-compute-railway.md)), Neon (PostgreSQL 17 pooled `?sslmode=require`), dan Supabase Storage (bucket privat S3-compatible).
 - **Keamanan:** Dilarang keras menyimpan `.env`, `APP_KEY` produksi, access key, `*.tfstate`, `terraform.tfvars`, atau `*.dump` di repositori. Password `latihan` dan kunci Floci `test` hanya untuk lab lokal & CI.
 
 ## Dokumentasi & Terraform (`docs/` & `infra/`)
-- Dokumen desain awal P9: [docs/kebutuhan.md](docs/kebutuhan.md) · [docs/keputusan.md](docs/keputusan.md) · [docs/arsitektur.md](docs/arsitektur.md) · `docs/adr/` (`0001`–`0003`+)
-- Dokumen lanjutan (`pengujian.md`, `runbook.md`, `postmortem*.md`, `keamanan.md`, `optimasi.md`, `biaya.md`, `komponen.md`, `jaringan.md`, `evaluasi.md`) disusun bertahap mengikuti pembagian di [ROADMAP.md](ROADMAP.md).
-- Contoh output `terraform plan` untuk 5 komponen di [infra/](infra/README.md) akan ditempel setelah seluruh folder Terraform selesai diuji.
+- **Dokumen Desain & ADR:** [docs/kebutuhan.md](docs/kebutuhan.md) · [docs/keputusan.md](docs/keputusan.md) · [docs/arsitektur.md](docs/arsitektur.md) · [docs/adr/](docs/adr/) (`0001`–`0004`)
+- **Pengujian, Observabilitas, Keamanan & Optimasi:** [docs/pengujian.md](docs/pengujian.md) · [docs/runbook.md](docs/runbook.md) · [docs/postmortem.md](docs/postmortem.md) · [docs/keamanan.md](docs/keamanan.md) · [docs/optimasi.md](docs/optimasi.md)
+- **IaC (`infra/`):** Lihat [infra/README.md](infra/README.md) (`storage-file/` dan `antrean/`). Contoh output `terraform plan` & dokumen komponen/biaya/evaluasi akan dilengkapi melalui PR akhir UAS tim.
